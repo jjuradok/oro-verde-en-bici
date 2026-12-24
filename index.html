@@ -10,6 +10,7 @@
 :root{color-scheme:dark;--oro:#ffd034;--noche:#17261b;--tinta:#fffdf2}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;overflow:hidden;background:#9fc3dd;color:var(--tinta);font:600 16px/1.4 Overpass,"Helvetica Neue",Arial,sans-serif}
+html,body,button{touch-action:manipulation}body,body *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}#hud,#palanca,#palanca *,#timbreT{touch-action:none}
 canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 button:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
@@ -45,7 +46,7 @@ button:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
 
 <style>
 #hud{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .8s;text-shadow:0 1px 5px #000a,0 0 2px #0008}
-#hud.on{opacity:1}
+#hud.on{opacity:1}#hud:not(.on),#hud:not(.on) *{pointer-events:none!important}
 #hud button{pointer-events:auto}
 #abajo{position:absolute;left:20px;bottom:20px;display:flex;align-items:center;gap:16px;max-width:calc(100% - 170px)}
 #mini{padding:0;border-radius:50%;width:136px;height:136px;flex:none;box-shadow:0 0 0 3px #fffdf2cc,0 4px 18px #0006}
@@ -38066,10 +38067,68 @@ gl_FragColor=vec4(c,1.);
   var gV;
   var gR;
   var gG;
-  function audio() {
-    if (ax) return;
+  var sal;
+  var mudo;
+  var sesion = () => {
     try {
+      if (navigator.audioSession) navigator.audioSession.type = son ? "playback" : "ambient";
+      else if (movil && /iP(hone|ad|od)|Macintosh/.test(navigator.userAgent)) {
+        if (!mudo) {
+          const n2 = 2e3, b2 = new Uint8Array(44 + n2).fill(128), v4 = new DataView(b2.buffer), t2 = (o2, s2) => [...s2].forEach((c2, i2) => b2[o2 + i2] = c2.charCodeAt(0));
+          t2(0, "RIFF");
+          v4.setUint32(4, 36 + n2, true);
+          t2(8, "WAVEfmt ");
+          v4.setUint32(16, 16, true);
+          v4.setUint16(20, 1, true);
+          v4.setUint16(22, 1, true);
+          v4.setUint32(24, 8e3, true);
+          v4.setUint32(28, 8e3, true);
+          v4.setUint16(32, 1, true);
+          v4.setUint16(34, 8, true);
+          t2(36, "data");
+          v4.setUint32(40, n2, true);
+          mudo = new Audio(URL.createObjectURL(new Blob([b2], { type: "audio/wav" })));
+          mudo.loop = true;
+          mudo.setAttribute("playsinline", "");
+        }
+        son ? mudo.play().catch(() => {
+        }) : mudo.pause();
+      }
+    } catch {
+    }
+  };
+  function despierta() {
+    if (!ax || !son) return;
+    sesion();
+    if (ax.state != "running") ax.resume().catch(() => {
+    });
+  }
+  for (const e2 of ["touchend", "pointerup", "click", "keydown"]) addEventListener(e2, () => {
+    if (ax && son && ax.state != "running") despierta();
+  }, { capture: true, passive: true });
+  document.addEventListener("visibilitychange", () => {
+    if (!ax) return;
+    if (document.visibilityState == "hidden") {
+      ax.suspend().catch(() => {
+      });
+      mudo?.pause();
+    } else despierta();
+  });
+  function audio() {
+    if (ax) {
+      despierta();
+      return;
+    }
+    try {
+      sesion();
       ax = new (window.AudioContext || webkitAudioContext)();
+      sal = ax.createGain();
+      sal.gain.value = movil ? 2.4 : 1;
+      const li2 = ax.createDynamicsCompressor();
+      li2.threshold.value = -10;
+      li2.ratio.value = 8;
+      sal.connect(li2).connect(ax.destination);
+      despierta();
       const n2 = ax.createBuffer(1, ax.sampleRate * 2, ax.sampleRate), d2 = n2.getChannelData(0);
       let b2 = 0;
       for (let i2 = 0; i2 < d2.length; i2++) {
@@ -38086,12 +38145,12 @@ gl_FragColor=vec4(c,1.);
         k2.Q.value = q2;
         const g2 = ax.createGain();
         g2.gain.value = 0;
-        s2.connect(k2).connect(g2).connect(ax.destination);
+        s2.connect(k2).connect(g2).connect(sal);
         s2.start(az2());
         return g2;
       };
-      gV = can(520, 0.4, "bandpass");
-      gR = can(190, 0.6, "lowpass");
+      gV = can(movil ? 900 : 520, 0.4, "bandpass");
+      gR = can(movil ? 520 : 190, 0.6, "lowpass");
       gG = can(1900, 0.7, "bandpass");
     } catch {
       ax = null;
@@ -38106,7 +38165,7 @@ gl_FragColor=vec4(c,1.);
     a2.gain.setValueAtTime(0, n2);
     a2.gain.linearRampToValueAtTime(g2, n2 + 6e-3);
     a2.gain.exponentialRampToValueAtTime(1e-4, n2 + t2);
-    o2.connect(a2).connect(ax.destination);
+    o2.connect(a2).connect(sal);
     o2.start(n2);
     o2.stop(n2 + t2 + 0.02);
   };
@@ -38477,7 +38536,17 @@ gl_FragColor=vec4(c,1.);
   });
   function silencio() {
     son = !son;
-    $2("#bSon").textContent = (son ? "Silenciar" : "Sonido") + " (N)";
+    $2("#bSon").textContent = (son ? "Silenciar" : "Sonido") + (movil ? "" : " (N)");
+    if (ax) {
+      if (son) despierta();
+      else setTimeout(() => {
+        if (!son) {
+          sesion();
+          ax.suspend().catch(() => {
+          });
+        }
+      }, 250);
+    } else if (son) audio();
   }
   $2("#bMapa").onclick = $2("#mini").onclick = abreMapa;
   $2("#cerrar").onclick = cierraMapa;
@@ -38497,7 +38566,23 @@ gl_FragColor=vec4(c,1.);
     silencio();
     e2.currentTarget.blur();
   };
-  $2("#timbreT").onclick = timbre;
+  {
+    const t2 = $2("#timbreT");
+    let q2 = 0;
+    t2.addEventListener("pointerdown", () => {
+      q2 = performance.now();
+      timbre();
+    });
+    t2.onclick = (e2) => {
+      if (performance.now() - q2 > 1500 || !e2.detail) timbre();
+    };
+  }
+  for (const e2 of ["gesturestart", "gesturechange", "dblclick"]) document.addEventListener(e2, (e3) => e3.preventDefault(), { passive: false });
+  for (const x2 of ["#palanca", "#timbreT", "#c"]) $2(x2).addEventListener("touchstart", (e2) => e2.preventDefault(), { passive: false });
+  if (movil) {
+    document.addEventListener("contextmenu", (e2) => e2.preventDefault());
+    document.addEventListener("selectstart", (e2) => e2.preventDefault());
+  }
   {
     let id2 = null, p2;
     const c2 = $2("#c");
