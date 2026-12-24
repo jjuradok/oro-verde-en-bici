@@ -56,14 +56,18 @@ button:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
 #vel{position:absolute;right:22px;bottom:16px;text-align:right;line-height:1}
 #vel b{font-size:56px;font-weight:900;font-variant-numeric:tabular-nums}
 #vel span{font-size:16px;margin-left:5px}
-#arriba{position:absolute;right:16px;top:14px;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-#arriba button{min-height:44px;padding:4px 14px 1px;border-radius:10px;background:#17261bb8;font-size:15px;font-weight:800;text-shadow:none}
-#arriba button:hover{background:#17261b}
-#grafP{position:absolute;right:16px;top:68px;width:min(330px,calc(100% - 32px));padding:8px;border-radius:12px;background:#17261bf2;pointer-events:auto;text-shadow:none;z-index:3}
-#grafP button{display:block;width:100%;min-height:48px;padding:7px 12px 5px;border-radius:8px;text-align:left}
-#grafP button[hidden]{display:none}#grafP b{display:block;font-size:16px;font-weight:800;line-height:1.2}#grafP span{font-size:13px;font-weight:500;opacity:.85}
-#grafP button:hover{background:#fffdf21c}#grafP button[aria-checked=true]{background:var(--oro);color:#1b2a12}
-#grafF{margin:6px 12px 4px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+#bMenu{position:absolute;right:16px;top:14px;width:48px;height:48px;display:grid;place-items:center;border-radius:12px;background:#17261b8c;z-index:4}
+#bMenu:hover,#bMenu[aria-expanded=true]{background:#17261b}#bMenu svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+#menu{position:absolute;right:16px;top:70px;width:min(320px,calc(100% - 32px));max-height:calc(100% - 84px);overflow-y:auto;overscroll-behavior:contain;padding:8px;border-radius:14px;background:#17261bf5;pointer-events:auto;touch-action:pan-y;text-shadow:none;z-index:3;box-shadow:0 8px 30px #0005}
+#menu button{min-height:44px;border-radius:9px;font-size:16px;font-weight:700;touch-action:manipulation}#menu button:hover{background:#fffdf21c}
+#menu .fila{display:flex;align-items:center;gap:10px;width:100%;padding:3px 12px 0;text-align:left}#menu .fila b{flex:1;font-weight:800}
+#menu kbd{font:700 12px/1 inherit;font-family:inherit;font-size:12px;opacity:.65}
+#bSon i{position:relative;width:44px;height:26px;border-radius:13px;background:#fffdf240}#bSon i::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fffdf2;transition:transform .15s}
+#bSon[aria-checked=true] i{background:var(--oro)}#bSon[aria-checked=true] i::after{transform:translateX(18px);background:#1b2a12}
+#menu h3{margin:12px 12px 5px;font-size:14px;font-weight:700;line-height:1.2}
+#menu .grupo{display:grid;grid-template-columns:1fr 1fr;gap:4px}#menu .tres{grid-template-columns:repeat(3,1fr)}#menu .grupo button{padding:3px 6px 0;background:#fffdf212}
+#menu .grupo button:hover{background:#fffdf22e}#menu .grupo [data-n=auto]{grid-column:1/-1}#menu .grupo button[aria-checked=true]{background:var(--oro);color:#1b2a12}#menu button[hidden]{display:none}.tactil #grafP{grid-template-columns:repeat(3,1fr)}
+#grafF{margin:7px 12px 4px;font-size:13px;font-weight:600;line-height:1.35;font-variant-numeric:tabular-nums}.tactil #menu kbd{display:none}
 #cuenta{position:absolute;left:20px;top:18px;font-size:16px;font-weight:800;line-height:1.45}
 #aviso{position:absolute;left:50%;top:17%;transform:translate(-50%,-14px);opacity:0;transition:.45s;text-align:center;width:min(90%,620px)}
 #aviso.on{opacity:1;transform:translate(-50%,0)}
@@ -71,12 +75,22 @@ button:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
 #palanca{position:absolute;left:24px;bottom:176px;width:132px;height:132px;border-radius:50%;background:#17261b66;box-shadow:inset 0 0 0 2px #fffdf266;pointer-events:auto;touch-action:none}
 #palanca i{position:absolute;left:38px;top:38px;width:56px;height:56px;border-radius:50%;background:var(--oro)}
 #timbreT{position:absolute;right:20px;bottom:104px;width:76px;height:76px;border-radius:50%;background:#17261bb8;font-weight:800;text-shadow:none}
-@media(max-width:620px){#mini,#mini canvas{width:96px;height:96px}#abajo{left:12px;bottom:14px;gap:11px;max-width:calc(100% - 118px)}#vel{right:14px}#vel b{font-size:42px}#palanca{bottom:128px;left:16px}#cuenta{left:14px;top:66px;font-size:14px}#arriba{right:10px;left:10px;top:10px;gap:6px}#arriba button{padding:4px 11px 1px}}
+@media(max-width:620px){#mini,#mini canvas{width:96px;height:96px}#abajo{left:12px;bottom:14px;gap:11px;max-width:calc(100% - 118px)}#vel{right:14px}#vel b{font-size:42px}#palanca{bottom:128px;left:16px}#cuenta{left:14px;top:14px;font-size:14px}#bMenu{right:12px;top:12px}#menu{right:12px;top:66px}}
+/* celular acostado: la palanca baja al rincón izquierdo y el mapa pasa arriba a la derecha */
+@media(pointer:coarse) and (orientation:landscape) and (max-height:560px){#abajo{left:auto;right:74px;top:12px;bottom:auto;flex-direction:row-reverse;align-items:flex-start;text-align:right;gap:12px;max-width:48%}#abajo>div{padding-top:6px}#calle{font-size:20px}#cerca{font-size:13px}#mini,#mini canvas{width:92px;height:92px}#palanca{left:30px;bottom:22px}#timbreT{right:26px;bottom:78px}#vel{right:26px;bottom:14px}#vel b{font-size:42px}#cuenta{left:18px;top:12px;font-size:14px}#menu{max-height:calc(100% - 24px);top:12px;right:70px}#menu .fila{display:inline-flex;width:48.5%}}
 </style>
 <div id="hud">
   <div id="cuenta"><div id="nCalles"></div><div id="nLug"></div></div>
-  <div id="arriba"><button id="bMapa">Mapa (M)</button><button id="bHora">Atardecer (T)</button><button id="bGraf" aria-expanded="false">Gráficos (G)</button><button id="bSon">Silenciar (N)</button></div>
-  <div id="grafP" hidden role="radiogroup" aria-label="Nivel gráfico"><button role="radio" data-n="auto"><b>Automático</b><span></span></button><button role="radio" data-n="bajo"><b>Bajo</b><span>Placa integrada o celular</span></button><button role="radio" data-n="medio"><b>Medio</b><span>Relieve, sombras en dos capas y contacto</span></button><button role="radio" data-n="alto"><b>Alto</b><span>Placa dedicada, sombras lejanas y rayos de sol</span></button><button role="radio" data-n="ultra"><b>Ultra</b><span>Todo al máximo, árboles y pasto de cerca</span></button><p id="grafF"></p></div>
+  <button id="bMenu" aria-label="Menú" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  <div id="menu" hidden>
+    <button id="bMapa" class="fila"><b>Ver el mapa</b><kbd>M</kbd></button>
+    <button id="bSon" class="fila" role="switch" aria-checked="true"><b>Sonido</b><kbd>N</kbd><i></i></button>
+    <h3 id="mHora">Momento del día <kbd>T</kbd></h3>
+    <div id="horaP" class="grupo tres" role="radiogroup" aria-labelledby="mHora"><button role="radio" data-h="0">Día</button><button role="radio" data-h="1">Atardecer</button><button role="radio" data-h="2">Noche</button></div>
+    <h3 id="mGraf">Gráficos <kbd>G</kbd></h3>
+    <div id="grafP" class="grupo" role="radiogroup" aria-labelledby="mGraf"><button role="radio" data-n="auto">Automático</button><button role="radio" data-n="bajo">Bajo</button><button role="radio" data-n="medio">Medio</button><button role="radio" data-n="alto">Alto</button><button role="radio" data-n="ultra">Ultra</button></div>
+    <p id="grafF"></p>
+  </div>
   <div id="aviso" role="status"><b></b><span></span></div>
   <div id="palanca" hidden><i></i></div>
   <button id="timbreT" hidden>Timbre</button>
@@ -37414,7 +37428,6 @@ gl_FragColor=vec4(c,1.);
     Object.assign(NIVELES.medio, { ms: 2 });
     Object.assign(NIVELES.alto, { pr: 1.5, som: [[22, 1536], [90, 1536]], ms: 2, ao: 6, rayos: 0, pasto: 9e3, rPasto: 28, arb: [30, 85], vista: 1700, det: 100, autos: 65 });
     $2("#grafP [data-n=ultra]").hidden = true;
-    $2("#grafP [data-n=alto] span").textContent = "Celulares potentes";
   }
   var GV = "oroverde-abierto";
   var vale = (n2) => NIVELES[n2] && !(movil && n2 == "ultra");
@@ -37477,16 +37490,23 @@ gl_FragColor=vec4(c,1.);
     for (const b2 of document.querySelectorAll("#grafP button")) {
       b2.setAttribute("aria-checked", String(b2.dataset.n == (auto_ ? "auto" : nivel)));
     }
-    $2("#grafP [data-n=auto] span").textContent = auto_ ? "Ahora: " + NIVELES[nivel].n : "Según tu equipo";
+    $2("#grafP [data-n=auto]").textContent = auto_ ? "Automático: " + NIVELES[nivel].n.toLowerCase() : "Automático";
   }
   var lentos = 0;
   var tG = 0;
-  function abreG(v4) {
-    const p2 = $2("#grafP");
+  function menu(v4) {
+    const p2 = $2("#menu");
     p2.hidden = v4 === void 0 ? !p2.hidden : !v4;
-    $2("#bGraf").setAttribute("aria-expanded", String(!p2.hidden));
-    marcaG();
+    $2("#bMenu").setAttribute("aria-expanded", String(!p2.hidden));
+    if (!p2.hidden) {
+      tG = 0;
+      $2("#grafF").textContent = "";
+      marcaG();
+    }
   }
+  addEventListener("pointerdown", (e2) => {
+    if (!$2("#menu").hidden && !e2.target.closest("#menu,#bMenu")) menu(false);
+  }, { capture: true });
   function ponNivel(n2) {
     nivel = n2;
     CF = NIVELES[n2];
@@ -37551,7 +37571,7 @@ gl_FragColor=vec4(c,1.);
     faro.intensity = hora == 2 ? 150 : 0;
     focosA.emissive.set(["#000000", "#6b5a30", "#fff3cf"][hora]);
     reflejo();
-    $2("#bHora").textContent = HORAS[(hora + 1) % 3].n + (movil ? "" : " (T)");
+    for (const b2 of document.querySelectorAll("#horaP button")) b2.setAttribute("aria-checked", String(b2.dataset.h == hora));
   }
   var J2 = { x: 62, y: 99.8, a: Math.atan2(-0.957, 0.288), v: 0, gir: 0, ped: 0, inc: 0, vib: 0, km: 0 };
   var bici = new jl();
@@ -38521,10 +38541,12 @@ gl_FragColor=vec4(c,1.);
     }
     if (e2.repeat) return;
     if (e2.code == "KeyM") modo == "mapa" ? cierraMapa() : abreMapa();
-    if (e2.code == "Escape") cierraMapa();
+    if (e2.code == "Escape") {
+      cierraMapa();
+      menu(false);
+    }
     if (e2.code == "KeyT") ponHora(hora + 1);
-    if (e2.code == "KeyG") abreG();
-    if (e2.code == "Escape") abreG(false);
+    if (e2.code == "KeyG" && modo != "mapa") menu();
     if (e2.code == "KeyN") silencio();
     if (e2.code == "KeyB" || e2.code == "KeyE") timbre();
   });
@@ -38536,7 +38558,7 @@ gl_FragColor=vec4(c,1.);
   });
   function silencio() {
     son = !son;
-    $2("#bSon").textContent = (son ? "Silenciar" : "Sonido") + (movil ? "" : " (N)");
+    $2("#bSon").setAttribute("aria-checked", String(son));
     if (ax) {
       if (son) despierta();
       else setTimeout(() => {
@@ -38548,15 +38570,19 @@ gl_FragColor=vec4(c,1.);
       }, 250);
     } else if (son) audio();
   }
-  $2("#bMapa").onclick = $2("#mini").onclick = abreMapa;
-  $2("#cerrar").onclick = cierraMapa;
-  $2("#bHora").onclick = (e2) => {
-    ponHora(hora + 1);
-    e2.currentTarget.blur();
+  $2("#mini").onclick = abreMapa;
+  $2("#bMapa").onclick = () => {
+    menu(false);
+    abreMapa();
   };
-  $2("#bGraf").onclick = (e2) => {
-    abreG();
-    e2.currentTarget.blur();
+  $2("#cerrar").onclick = cierraMapa;
+  $2("#bMenu").onclick = (e2) => {
+    menu();
+    if (e2.detail) e2.currentTarget.blur();
+  };
+  for (const b2 of document.querySelectorAll("#horaP button")) b2.onclick = () => {
+    ponHora(+b2.dataset.h);
+    b2.blur();
   };
   for (const b2 of document.querySelectorAll("#grafP button")) b2.onclick = () => {
     elige_(b2.dataset.n);
@@ -38608,7 +38634,7 @@ gl_FragColor=vec4(c,1.);
     b2.hidden = false;
     $2("#timbreT").hidden = false;
     $2("#teclas").textContent = "Palanca para andar y doblar, arrastrá para mirar";
-    for (const x2 of ["#bMapa", "#bHora", "#bSon", "#bGraf"]) $2(x2).textContent = $2(x2).textContent.replace(/ \(.\)/, "");
+    document.body.classList.add("tactil");
     let id2 = null;
     const f2 = (e2) => {
       const r2 = b2.getBoundingClientRect();
@@ -39003,7 +39029,7 @@ gl_FragColor=vec4(c,1.);
     if (modo == "bici" && document.visibilityState == "visible") {
       len = len * 0.96 + Math.min(r2, 0.1) * 0.04;
       tG -= r2;
-      if (tG < 0 && !$2("#grafP").hidden) {
+      if (tG < 0 && !$2("#menu").hidden) {
         tG = 0.5;
         $2("#grafF").textContent = Math.round(1 / Math.max(1e-3, len)) + " cuadros por segundo, " + Math.round(innerWidth * pr2) + " × " + Math.round(innerHeight * pr2);
       }
