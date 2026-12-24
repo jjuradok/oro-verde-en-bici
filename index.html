@@ -60,7 +60,7 @@ button:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
 #arriba button:hover{background:#17261b}
 #grafP{position:absolute;right:16px;top:68px;width:min(330px,calc(100% - 32px));padding:8px;border-radius:12px;background:#17261bf2;pointer-events:auto;text-shadow:none;z-index:3}
 #grafP button{display:block;width:100%;min-height:48px;padding:7px 12px 5px;border-radius:8px;text-align:left}
-#grafP b{display:block;font-size:16px;font-weight:800;line-height:1.2}#grafP span{font-size:13px;font-weight:500;opacity:.85}
+#grafP button[hidden]{display:none}#grafP b{display:block;font-size:16px;font-weight:800;line-height:1.2}#grafP span{font-size:13px;font-weight:500;opacity:.85}
 #grafP button:hover{background:#fffdf21c}#grafP button[aria-checked=true]{background:var(--oro);color:#1b2a12}
 #grafF{margin:6px 12px 4px;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
 #cuenta{position:absolute;left:20px;top:18px;font-size:16px;font-weight:800;line-height:1.45}
@@ -37409,6 +37409,57 @@ gl_FragColor=vec4(c,1.);
   var auto_ = true;
   var mundo = null;
   var GN = "oroverde-graficos";
+  if (movil) {
+    Object.assign(NIVELES.medio, { ms: 2 });
+    Object.assign(NIVELES.alto, { pr: 1.5, som: [[22, 1536], [90, 1536]], ms: 2, ao: 6, rayos: 0, pasto: 9e3, rPasto: 28, arb: [30, 85], vista: 1700, det: 100, autos: 65 });
+    $2("#grafP [data-n=ultra]").hidden = true;
+    $2("#grafP [data-n=alto] span").textContent = "Celulares potentes";
+  }
+  var GV = "oroverde-abierto";
+  var vale = (n2) => NIVELES[n2] && !(movil && n2 == "ultra");
+  var guardaL = (k2, v4) => {
+    try {
+      v4 === null ? localStorage.removeItem(k2) : localStorage.setItem(k2, v4);
+    } catch {
+    }
+  };
+  var leeL = (k2) => {
+    try {
+      return localStorage.getItem(k2);
+    } catch {
+      return null;
+    }
+  };
+  var marcaV = () => {
+    if (!window.PRUEBA) guardaL(GV, document.visibilityState == "hidden" ? null : nivel || "medio");
+  };
+  var masBajo = (n2) => movil ? "bajo" : ORDEN[Math.max(0, ORDEN.indexOf(n2) - 1)];
+  var seCayo = false;
+  function nivelInicial() {
+    let n2 = leeL(GN) || "auto";
+    const pide = new URLSearchParams(location.search).get("graficos"), c2 = leeL(GV);
+    if (c2 && NIVELES[c2]) {
+      seCayo = true;
+      n2 = masBajo(c2);
+      guardaL(GN, n2);
+    }
+    if (vale(pide) || pide == "auto") {
+      n2 = pide;
+      seCayo = false;
+      guardaL(GN, n2);
+    }
+    return vale(n2) ? n2 : "auto";
+  }
+  addEventListener("pagehide", () => guardaL(GV, null));
+  document.addEventListener("visibilitychange", marcaV);
+  R2.domElement.addEventListener("webglcontextlost", (e2) => {
+    e2.preventDefault();
+    if (window.PRUEBA) return;
+    const n2 = masBajo(nivel);
+    guardaL(GN, n2);
+    guardaL(GV, null);
+    if (nivel != "bajo" || !location.search.includes("graficos=bajo")) setTimeout(() => location.replace(location.pathname + "?graficos=" + n2), 300);
+  });
   function elige_(n2, guarda2 = true) {
     auto_ = n2 == "auto";
     if (guarda2) try {
@@ -37418,6 +37469,7 @@ gl_FragColor=vec4(c,1.);
     const q2 = auto_ ? sugerido(R2, movil) : n2;
     lentos = 0;
     if (q2 != nivel || !mundo) ponNivel(q2);
+    marcaV();
     marcaG();
   }
   function marcaG() {
@@ -38882,6 +38934,7 @@ gl_FragColor=vec4(c,1.);
               const i2 = ORDEN.indexOf(nivel);
               if (i2 > 0) {
                 ponNivel(ORDEN[i2 - 1]);
+                marcaV();
                 marcaG();
               } else if (pr2 > 0.6) {
                 pr2 *= 0.85;
@@ -38907,6 +38960,10 @@ gl_FragColor=vec4(c,1.);
   }
   addEventListener("resize", medida);
   function empezar(ya2) {
+    if (seCayo) {
+      seCayo = false;
+      setTimeout(() => aviso("Bajé los gráficos a " + NIVELES[nivel].n, "La vez pasada el juego se cerró solo"), 2500);
+    }
     audio();
     ax?.resume?.();
     $2("#tapa").classList.add("ido");
@@ -38921,12 +38978,7 @@ gl_FragColor=vec4(c,1.);
     try {
       if (window.PRUEBA) ponNivel(window.NIVEL || "alto");
       else {
-        let n2 = "auto";
-        try {
-          n2 = localStorage.getItem(GN) || "auto";
-        } catch {
-        }
-        elige_(NIVELES[n2] ? n2 : "auto", false);
+        elige_(nivelInicial(), false);
       }
       const paso = (s2) => {
         b2.textContent = s2;
