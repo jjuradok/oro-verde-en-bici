@@ -68,6 +68,11 @@ button:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
 #menu .grupo{display:grid;grid-template-columns:1fr 1fr;gap:4px}#menu .tres{grid-template-columns:repeat(3,1fr)}#menu .grupo button{padding:3px 6px 0;background:#fffdf212}
 #menu .grupo button:hover{background:#fffdf22e}#menu .grupo [data-n=auto]{grid-column:1/-1}#menu .grupo button[aria-checked=true]{background:var(--oro);color:#1b2a12}#menu button[hidden]{display:none}.tactil #grafP{grid-template-columns:repeat(3,1fr)}
 #grafF{margin:7px 12px 4px;font-size:13px;font-weight:600;line-height:1.35;font-variant-numeric:tabular-nums}.tactil #menu kbd{display:none}
+#menu[hidden],.pie[hidden],body:not(.tactil) .soloT{display:none}
+.pie{position:absolute;border-radius:50%;font-weight:800;text-shadow:none;touch-action:none}.pie.va{transform:scale(.94)}
+#pedal{right:18px;bottom:112px;width:128px;height:128px;font-size:19px;background:#ffcf33d9;color:#1b2a12}#pedal.va{background:#ffe07a}
+#freno{left:20px;bottom:138px;width:92px;height:92px;font-size:16px;background:#17261bb8}#freno.va{background:#a5301f}
+.giro #timbreT{bottom:256px;right:28px}
 #cuenta{position:absolute;left:20px;top:18px;font-size:16px;font-weight:800;line-height:1.45}
 #aviso{position:absolute;left:50%;top:17%;transform:translate(-50%,-14px);opacity:0;transition:.45s;text-align:center;width:min(90%,620px)}
 #aviso.on{opacity:1;transform:translate(-50%,0)}
@@ -77,7 +82,7 @@ button:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
 #timbreT{position:absolute;right:20px;bottom:104px;width:76px;height:76px;border-radius:50%;background:#17261bb8;font-weight:800;text-shadow:none}
 @media(max-width:620px){#mini,#mini canvas{width:96px;height:96px}#abajo{left:12px;bottom:14px;gap:11px;max-width:calc(100% - 118px)}#vel{right:14px}#vel b{font-size:42px}#palanca{bottom:128px;left:16px}#cuenta{left:14px;top:14px;font-size:14px}#bMenu{right:12px;top:12px}#menu{right:12px;top:66px}}
 /* celular acostado: la palanca baja al rincón izquierdo y el mapa pasa arriba a la derecha */
-@media(pointer:coarse) and (orientation:landscape) and (max-height:560px){#abajo{left:auto;right:74px;top:12px;bottom:auto;flex-direction:row-reverse;align-items:flex-start;text-align:right;gap:12px;max-width:48%}#abajo>div{padding-top:6px}#calle{font-size:20px}#cerca{font-size:13px}#mini,#mini canvas{width:92px;height:92px}#palanca{left:30px;bottom:22px}#timbreT{right:26px;bottom:78px}#vel{right:26px;bottom:14px}#vel b{font-size:42px}#cuenta{left:18px;top:12px;font-size:14px}#menu{max-height:calc(100% - 24px);top:12px;right:70px}#menu .fila{display:inline-flex;width:48.5%}}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:560px){#abajo{left:auto;right:74px;top:12px;bottom:auto;flex-direction:row-reverse;align-items:flex-start;text-align:right;gap:12px;max-width:48%}#abajo>div{padding-top:6px}#calle{font-size:20px}#cerca{font-size:13px}#mini,#mini canvas{width:92px;height:92px}#palanca{left:30px;bottom:22px}#timbreT{right:26px;bottom:78px}#vel{right:26px;bottom:14px}#vel b{font-size:42px}#pedal{right:26px;bottom:20px}#freno{left:30px;bottom:26px}.giro #timbreT{right:auto;left:36px;bottom:134px}.giro #vel{right:172px}#cuenta{left:18px;top:12px;font-size:14px}#menu{max-height:calc(100% - 24px);top:12px;right:70px}#menu:not([hidden]){display:grid;grid-template-columns:1fr 1fr;gap:0 10px;width:min(580px,calc(100% - 90px));align-content:start}#menu .fila{display:flex;width:auto}#menu .colG{grid-column:2;grid-row:2/6}#menu #mHora,#menu #horaP,#menu .soloT{grid-column:1}#menu .colG h3{margin-top:12px}}
 </style>
 <div id="hud">
   <div id="cuenta"><div id="nCalles"></div><div id="nLug"></div></div>
@@ -87,12 +92,16 @@ button:focus-visible{outline:3px solid var(--oro);outline-offset:3px}
     <button id="bSon" class="fila" role="switch" aria-checked="true"><b>Sonido</b><kbd>N</kbd><i></i></button>
     <h3 id="mHora">Momento del día <kbd>T</kbd></h3>
     <div id="horaP" class="grupo tres" role="radiogroup" aria-labelledby="mHora"><button role="radio" data-h="0">Día</button><button role="radio" data-h="1">Atardecer</button><button role="radio" data-h="2">Noche</button></div>
-    <h3 id="mGraf">Gráficos <kbd>G</kbd></h3>
+    <div class="soloT"><h3 id="mCon">Cómo se maneja</h3>
+    <div id="conP" class="grupo" role="radiogroup" aria-labelledby="mCon"><button role="radio" data-c="palanca" aria-checked="true">Palanca</button><button role="radio" data-c="giro" aria-checked="false">Giroscopio</button></div></div>
+    <div class="colG"><h3 id="mGraf">Gráficos <kbd>G</kbd></h3>
     <div id="grafP" class="grupo" role="radiogroup" aria-labelledby="mGraf"><button role="radio" data-n="auto">Automático</button><button role="radio" data-n="bajo">Bajo</button><button role="radio" data-n="medio">Medio</button><button role="radio" data-n="alto">Alto</button><button role="radio" data-n="ultra">Ultra</button></div>
-    <p id="grafF"></p>
+    <p id="grafF"></p></div>
   </div>
   <div id="aviso" role="status"><b></b><span></span></div>
   <div id="palanca" hidden><i></i></div>
+  <button id="pedal" class="pie" hidden>Pedalear</button>
+  <button id="freno" class="pie" hidden>Frenar</button>
   <button id="timbreT" hidden>Timbre</button>
   <div id="abajo">
     <button id="mini" aria-label="Abrir el mapa"><canvas width="272" height="272"></canvas></button>
@@ -22409,8 +22418,8 @@ vMapUv.x=(vMapUv.x+floor(fract(instanceMatrix[3].x*.37+instanceMatrix[3].z*.21)*
       }
       Q2.caja(q2, 0, 0, 0, 0.1, 0.9, 0.1, NE2);
     };
-    const moto = (s2, r2, c2, giro = 0) => {
-      const t0 = tt2(s2, O2, r2), p2 = [t0.x, t0.y], m2 = tr2(...p2, an0(s2, O2) + Math.PI / 2 + giro), Z2 = zona(...p2, "liso"), k2 = col(c2);
+    const moto = (s2, r2, c2, giro2 = 0) => {
+      const t0 = tt2(s2, O2, r2), p2 = [t0.x, t0.y], m2 = tr2(...p2, an0(s2, O2) + Math.PI / 2 + giro2), Z2 = zona(...p2, "liso"), k2 = col(c2);
       for (const g2 of [-0.62, 0.62]) for (let i2 = 0; i2 < 10; i2++) {
         const a0 = i2 / 10 * 6.283, a1 = (i2 + 1) / 10 * 6.283, Q2 = (e2, rr2, z2) => [g2 + Math.cos(e2) * rr2, 0.3 + Math.sin(e2) * rr2, z2];
         for (const z2 of [-0.05, 0.05]) Z2.q(m2, Q2(a0, 0.17, z2), Q2(a1, 0.17, z2), Q2(a1, 0.3, z2), Q2(a0, 0.3, z2), [0, 0, z2 * 20], [0, 0, 1, 0, 1, 1, 0, 1], col("#17191a"));
@@ -23093,8 +23102,8 @@ vMapUv.x=(vMapUv.x+floor(fract(instanceMatrix[3].x*.37+instanceMatrix[3].z*.21)*
       for (let i2 = 0; i2 < 4; i2++) moto(1050 + i2 * 3, 35, elige(["#1f2326", "#b3261f"]), 0.4);
       auto_2(1046, O2, 32, 1);
       auto_2(1082, O2, 30, 1);
-      const camion = (s2, rr2, v4, c2, giro = 0) => {
-        const p2 = P2(s2, O2, rr2), d2 = dir(s2), t2 = tr2(...p2, Math.atan2(d2[1], d2[0]) + giro), S2 = zona(...p2, "liso"), K3 = col(c2);
+      const camion = (s2, rr2, v4, c2, giro2 = 0) => {
+        const p2 = P2(s2, O2, rr2), d2 = dir(s2), t2 = tr2(...p2, Math.atan2(d2[1], d2[0]) + giro2), S2 = zona(...p2, "liso"), K3 = col(c2);
         S2.caja(t2, 0, 0.85, 0, 10.4, 0.25, 2.4, col("#3a3f42"));
         S2.caja(t2, 0, 1.1, 0, 10.2, 1.5, 2.4, K3, 1, true, 0.2);
         if (v4) for (const e2 of [-1, 1]) S2.q(t2, [-5.1, 2.6, e2 * 1.2], [5.1, 2.6, e2 * 1.2], [5.1, 3.1, 0], [-5.1, 3.1, 0], [0, 0.9, e2 * 0.4], [0, 0, 1, 0, 1, 1, 0, 1], col("#2f9a78"));
@@ -24693,8 +24702,8 @@ vMapUv.x=(vMapUv.x+floor(fract(instanceMatrix[3].x*.37+instanceMatrix[3].z*.21)*
         for (let k2 = 0; k2 < hilos; k2++) S2.caja(t2, 0, h2 * (k2 + 0.7) / hilos, 0, w2, 0.018, 0.018, col("#7d8080"), 1, true, 0);
       }
     };
-    const cartel = (s2, g2, r2, n2, w2, h2, y2, fondo, tinta, pata = N2, giro = 0) => {
-      const p2 = P2(s2, g2, r2), t2 = tr2(...p2, an0(s2, g2) + giro), S2 = zona(...p2, "liso");
+    const cartel = (s2, g2, r2, n2, w2, h2, y2, fondo, tinta, pata = N2, giro2 = 0) => {
+      const p2 = P2(s2, g2, r2), t2 = tr2(...p2, an0(s2, g2) + giro2), S2 = zona(...p2, "liso");
       for (const x2 of [-w2 / 2 + 0.08, w2 / 2 - 0.08]) S2.caja(t2, x2, -0.2, -0.05, 0.09, y2 + h2 + 0.25, 0.09, col(pata), 1, true, 0);
       S2.caja(t2, 0, y2, -0.02, w2, h2, 0.05, col(fondo), 1, true, 0);
       if (n2) carteles.push({ n: n2, t: t2, x: 0, z: 0.03, y: y2 + h2 * 0.12, w: w2 * 0.94, alto: h2 * 0.76, fondo, tinta });
@@ -25836,8 +25845,8 @@ vMapUv.x=(vMapUv.x+floor(fract(instanceMatrix[3].x*.37+instanceMatrix[3].z*.21)*
         for (let k2 = 0; k2 < hilos; k2++) S2.caja(t2, 0, h2 * (k2 + 0.7) / hilos, 0, w2, 0.018, 0.018, col("#7d8080"), 1, true, 0);
       }
     };
-    const cartel = (s2, g2, r2, n2, w2, h2, y2, fondo, tinta, pata = N2, giro = 0) => {
-      const p2 = P2(s2, g2, r2), t2 = tr2(...p2, an0(s2, g2) + giro), S2 = zona(...p2, "liso");
+    const cartel = (s2, g2, r2, n2, w2, h2, y2, fondo, tinta, pata = N2, giro2 = 0) => {
+      const p2 = P2(s2, g2, r2), t2 = tr2(...p2, an0(s2, g2) + giro2), S2 = zona(...p2, "liso");
       for (const x2 of [-w2 / 2 + 0.08, w2 / 2 - 0.08]) S2.caja(t2, x2, -0.2, -0.05, 0.09, y2 + h2 + 0.25, 0.09, col(pata), 1, true, 0);
       S2.caja(t2, 0, y2, -0.02, w2, h2, 0.05, col(fondo), 1, true, 0);
       if (n2) carteles.push({ n: n2, t: t2, x: 0, z: 0.03, y: y2 + h2 * 0.12, w: w2 * 0.94, alto: h2 * 0.76, fondo, tinta });
@@ -35743,8 +35752,8 @@ vMapUv.x=(vMapUv.x+floor(fract(instanceMatrix[3].x*.37+instanceMatrix[3].z*.21)*
         }
       };
       const cartel_ = (q2, n2, x2, y2, w2, al2, fondo, tinta, z2 = 0.05) => carteles.push({ n: n2, t: q2.t, x: x2, z: q2.D / 2 + z2, y: y2, w: w2, alto: al2, fondo, tinta });
-      const autos = (a2, b2, n2, giro, salto = 0.18) => {
-        const an2 = Math.atan2(b2[1] - a2[1], b2[0] - a2[0]) + giro * gr2;
+      const autos = (a2, b2, n2, giro2, salto = 0.18) => {
+        const an2 = Math.atan2(b2[1] - a2[1], b2[0] - a2[0]) + giro2 * gr2;
         for (let i2 = 0; i2 < n2; i2++) {
           if (az() < salto) continue;
           const f2 = (i2 + 0.5) / n2;
@@ -37955,8 +37964,8 @@ gl_FragColor=vec4(c,1.);
       return o2;
     };
     const W2 = col("#fff"), K3 = col("#c08a68"), PL = col("#2c1e17"), Z_ = col("#d8d4c8");
-    const tor = cuerpo().cap([0, 0.92, 0], [0, 1.04, 0], 0.155, 0.15, W2, 12, 3, 0.72).cap([0, 1.02, 0], [0, 1.3, 0], 0.15, 0.178, W2, 12, 4, 0.62).cap([-0.12, 1.36, 0], [0.12, 1.36, 0], 0.066, 0.066, W2, 8, 3).cap([-0.2, 1.35, 0], [-0.245, 1.12, 5e-3], 0.058, 0.046, W2, 8, 2).cap([0.2, 1.35, 0], [0.245, 1.12, 5e-3], 0.058, 0.046, W2, 8, 2), pi2 = cuerpo().cap([0, 1.4, 0], [0, 1.5, 5e-3], 0.05, 0.048, K3, 8, 2).cap([0, 1.565, 0.012], [0, 1.63, 4e-3], 0.078, 0.09, (v4) => v4[1] > 1.645 || v4[2] < -0.028 ? PL : K3, 12, 4, 1.1).cap([-0.246, 1.1, 5e-3], [-0.252, 0.9, 0.045], 0.038, 0.032, K3, 8, 2).cap([0.246, 1.1, 5e-3], [0.252, 0.9, 0.045], 0.038, 0.032, K3, 8, 2).cap([-0.253, 0.88, 0.05], [-0.253, 0.82, 0.062], 0.032, 0.026, K3, 8, 2).cap([0.253, 0.88, 0.05], [0.253, 0.82, 0.062], 0.032, 0.026, K3, 8, 2), pie = cuerpo().cap([0, 0.06, 0], [0, -0.38, 0.012], 0.088, 0.06, W2, 9, 2).cap([0, -0.38, 0.012], [0, -0.76, -0.012], 0.058, 0.044, W2, 9, 2).cap([0, -0.815, -0.02], [0, -0.82, 0.12], 0.042, 0.036, Z_, 8, 2, 1.15);
-    GE = [tor, pi2, pie, pie].map((A2, i2) => {
+    const tor = cuerpo().cap([0, 0.92, 0], [0, 1.04, 0], 0.155, 0.15, W2, 12, 3, 0.72).cap([0, 1.02, 0], [0, 1.3, 0], 0.15, 0.178, W2, 12, 4, 0.62).cap([-0.12, 1.36, 0], [0.12, 1.36, 0], 0.066, 0.066, W2, 8, 3).cap([-0.2, 1.35, 0], [-0.245, 1.12, 5e-3], 0.058, 0.046, W2, 8, 2).cap([0.2, 1.35, 0], [0.245, 1.12, 5e-3], 0.058, 0.046, W2, 8, 2), pi2 = cuerpo().cap([0, 1.4, 0], [0, 1.5, 5e-3], 0.05, 0.048, K3, 8, 2).cap([0, 1.565, 0.012], [0, 1.63, 4e-3], 0.078, 0.09, (v4) => v4[1] > 1.645 || v4[2] < -0.028 ? PL : K3, 12, 4, 1.1).cap([-0.246, 1.1, 5e-3], [-0.252, 0.9, 0.045], 0.038, 0.032, K3, 8, 2).cap([0.246, 1.1, 5e-3], [0.252, 0.9, 0.045], 0.038, 0.032, K3, 8, 2).cap([-0.253, 0.88, 0.05], [-0.253, 0.82, 0.062], 0.032, 0.026, K3, 8, 2).cap([0.253, 0.88, 0.05], [0.253, 0.82, 0.062], 0.032, 0.026, K3, 8, 2), pie2 = cuerpo().cap([0, 0.06, 0], [0, -0.38, 0.012], 0.088, 0.06, W2, 9, 2).cap([0, -0.38, 0.012], [0, -0.76, -0.012], 0.058, 0.044, W2, 9, 2).cap([0, -0.815, -0.02], [0, -0.82, 0.12], 0.042, 0.036, Z_, 8, 2, 1.15);
+    GE = [tor, pi2, pie2, pie2].map((A2, i2) => {
       const im2 = new Jc(A2.geo(), mv, gente.length);
       im2.frustumCulled = false;
       im2.castShadow = true;
@@ -38528,6 +38537,7 @@ gl_FragColor=vec4(c,1.);
   var K2 = {};
   var mira_ = { y: 0, p: 0, t: 9 };
   var joy = { x: 0, y: 0 };
+  var pie = { p: 0, f: 0 };
   var modo = "tapa";
   var TE = { ArrowUp: "w", KeyW: "w", ArrowDown: "s", KeyS: "s", ArrowLeft: "a", KeyA: "a", ArrowRight: "d", KeyD: "d", Space: "e", ShiftLeft: "x", ShiftRight: "x" };
   addEventListener("keydown", (e2) => {
@@ -38629,10 +38639,98 @@ gl_FragColor=vec4(c,1.);
       if (e2.pointerId === id2) id2 = null;
     });
   }
+  var GC = "oroverde-manejo";
+  var giro = false;
+  var incl = 0;
+  var suave = 0;
+  var tSen = 0;
+  var angP = () => (screen.orientation?.angle ?? window.orientation ?? 0) * Math.PI / 180;
+  function sensor(e2) {
+    if (e2.beta === null || e2.gamma === null) return;
+    tSen = performance.now();
+    const b2 = e2.beta * Math.PI / 180, c2 = e2.gamma * Math.PI / 180, x2 = -Math.cos(b2) * Math.sin(c2), y2 = Math.sin(b2), o2 = angP();
+    incl = Math.asin(lim4(-(x2 * Math.cos(o2) - y2 * Math.sin(o2)), -1, 1)) * 57.296;
+  }
+  function vuelco(dt2) {
+    if (!giro) return 0;
+    const m2 = Math.abs(incl), q2 = performance.now() - tSen > 1500 ? 0 : Math.sign(incl) * Math.pow(lim4((m2 - 2.5) / 25, 0, 1), 1.25);
+    suave += (q2 - suave) * Math.min(1, dt2 * 12);
+    return Math.abs(suave) < 0.01 ? 0 : suave;
+  }
+  function ponGiro(v4) {
+    giro = v4;
+    pie.p = pie.f = joy.x = joy.y = suave = 0;
+    document.body.classList.toggle("giro", v4);
+    $2("#palanca").hidden = v4;
+    $2("#pedal").hidden = $2("#freno").hidden = !v4;
+    for (const b2 of document.querySelectorAll("#conP button")) b2.setAttribute("aria-checked", String(b2.dataset.c == "giro" == v4));
+    removeEventListener("deviceorientation", sensor);
+    if (v4) addEventListener("deviceorientation", sensor);
+  }
+  async function pideGiro() {
+    const D3 = window.DeviceOrientationEvent, falla = (a2, b2) => {
+      ponGiro(false);
+      aviso(a2, b2);
+    };
+    if (!D3) return falla("Sin giroscopio", "Este navegador no lo permite. Seguís con la palanca");
+    try {
+      if (D3.requestPermission && await D3.requestPermission() != "granted") {
+        guardaL(GC, null);
+        return falla("Falta el permiso", "Aceptá el acceso al movimiento para manejar con el teléfono");
+      }
+    } catch {
+      return falla("Falta el permiso", "Volvé a elegir Giroscopio en el menú");
+    }
+    tSen = 0;
+    ponGiro(true);
+    guardaL(GC, "giro");
+    setTimeout(() => {
+      if (!giro) return;
+      if (!tSen) falla("No llega el giroscopio", "Este teléfono o esta página no lo comparte. Seguís con la palanca");
+      else aviso("Incliná para doblar", "Como un volante. Si se te gira la pantalla, bloqueá la rotación");
+    }, 1200);
+  }
+  function prepGiro() {
+    for (const b2 of document.querySelectorAll("#conP button")) b2.onclick = () => {
+      b2.blur();
+      if (b2.dataset.c == "giro") {
+        if (!giro) pideGiro();
+        menu(false);
+      } else {
+        guardaL(GC, null);
+        ponGiro(false);
+      }
+    };
+    for (const [x2, k2] of [["#pedal", "p"], ["#freno", "f"]]) {
+      const b2 = $2(x2);
+      let id2 = null;
+      const suelta = () => {
+        id2 = null;
+        pie[k2] = 0;
+        b2.classList.remove("va");
+      };
+      b2.addEventListener("touchstart", (e2) => e2.preventDefault(), { passive: false });
+      b2.onpointerdown = (e2) => {
+        id2 = e2.pointerId;
+        try {
+          b2.setPointerCapture(id2);
+        } catch {
+        }
+        pie[k2] = 1;
+        b2.classList.add("va");
+      };
+      b2.onpointerup = b2.onpointercancel = b2.onlostpointercapture = (e2) => {
+        if (e2.pointerId === id2) suelta();
+      };
+      addEventListener("blur", suelta);
+      document.addEventListener("visibilitychange", suelta);
+    }
+  }
   if (movil) {
     const b2 = $2("#palanca"), i2 = b2.firstElementChild;
     b2.hidden = false;
     $2("#timbreT").hidden = false;
+    prepGiro();
     $2("#teclas").textContent = "Palanca para andar y doblar, arrastrá para mirar";
     document.body.classList.add("tactil");
     let id2 = null;
@@ -38660,10 +38758,10 @@ gl_FragColor=vec4(c,1.);
   var tHud = 0;
   var tPaj = 3;
   function andar(dt2) {
-    const ac2 = Math.max(K2.w || 0, -joy.y > 0.15 ? -joy.y : 0), fr2 = K2.s || K2.e || (joy.y > 0.35 ? 1 : 0), gi2 = lim4((K2.d || 0) - (K2.a || 0) + Math.sign(joy.x) * Math.max(0, Math.abs(joy.x) - 0.12) * 1.1, -1, 1);
+    const ac2 = Math.max(K2.w || 0, pie.p, -joy.y > 0.15 ? -joy.y : 0), fr2 = K2.s || K2.e || pie.f || (joy.y > 0.35 ? 1 : 0), gi2 = lim4((K2.d || 0) - (K2.a || 0) + Math.sign(joy.x) * Math.max(0, Math.abs(joy.x) - 0.12) * 1.1 + vuelco(dt2), -1, 1);
     const dx = Math.sin(J2.a), dy = Math.cos(J2.a), pen = (H2(J2.x + dx * 1.5, J2.y + dy * 1.5) - H2(J2.x - dx * 1.5, J2.y - dy * 1.5)) / 3, c2 = cerca(J2.x, J2.y), sup = c2 && c2.d < 0.4 ? c2.c.sup : c2 && c2.d < 4.6 && c2.c.sup == "asfalto" ? "vereda" : "pasto", tope = (K2.x ? 12.5 : 8.6) * { asfalto: 1, ripio: 0.84, vereda: 0.72, pasto: 0.5 }[sup];
     let a2 = ac2 * (J2.v < tope ? 2.7 * (1 - J2.v / tope * 0.6) : 0) - pen * 5.2 - 0.012 * J2.v * J2.v * 0.6 - (ac2 ? 0 : 0.16) - (sup == "pasto" ? 0.35 + J2.v * 0.1 : 0) - (J2.v > tope ? (J2.v - tope) * 0.8 : 0);
-    if (fr2) a2 = J2.v > 0.05 ? -6.5 : K2.s || joy.y > 0.5 ? -1.6 : 0;
+    if (fr2) a2 = J2.v > 0.05 ? -6.5 : K2.s || pie.f || joy.y > 0.5 ? -1.6 : 0;
     if (!ac2 && !fr2 && J2.v < 0.4 && Math.abs(pen) < 0.12) a2 = -J2.v * 4;
     J2.v += a2 * dt2;
     if (!fr2 && J2.v < 0) J2.v = Math.min(0, J2.v + dt2 * 3);
@@ -38672,7 +38770,7 @@ gl_FragColor=vec4(c,1.);
     const gm2 = 0.62 / (1 + Math.abs(J2.v) * 0.23);
     J2.gir += (gi2 * gm2 - J2.gir) * Math.min(1, dt2 * (gi2 ? 4.2 : 6.5));
     J2.a += J2.v * Math.tan(J2.gir) / 1.08 * dt2;
-    if (Math.abs(J2.v) < 0.6 && gi2) J2.a += gi2 * dt2 * 0.55;
+    if (Math.abs(J2.v) < 0.6 && gi2 && (!giro || ac2 || fr2)) J2.a += gi2 * dt2 * 0.55;
     J2.x += Math.sin(J2.a) * J2.v * dt2;
     J2.y += Math.cos(J2.a) * J2.v * dt2;
     const o2 = dentro(J2.x, J2.y, 0.42);
@@ -39071,6 +39169,7 @@ gl_FragColor=vec4(c,1.);
   }
   addEventListener("resize", medida);
   function empezar(ya2) {
+    if (movil && !giro && leeL(GC) == "giro") pideGiro();
     if (seCayo) {
       seCayo = false;
       setTimeout(() => aviso("Bajé los gráficos a " + NIVELES[nivel].n, "La vez pasada el juego se cerró solo"), 2500);
@@ -39127,7 +39226,7 @@ gl_FragColor=vec4(c,1.);
       const h2 = window.claude?.hot;
       h2?.snapshot?.(() => modo == "tapa" ? {} : { x: J2.x, y: J2.y, a: J2.a, h: hora });
       h2?.ready ? h2.ready(ini) : ini(h2?.data);
-      window.oroVerde = { rt: () => rt2, T: three_module_min_exports, J: J2, autos: () => quietos.L, flota: () => [quietos, mueven], G: G2, K: K2, E: E2, R: R2, cam, irA, ponHora, cuadro, andar, empezar, abreMapa, mira: mira_, info: () => post.stat, post, soles, mundo: () => mundo, REP, nivel: (n2) => ponNivel(n2), modo: (m2) => m2 ? modo = m2 : modo };
+      window.oroVerde = { rt: () => rt2, T: three_module_min_exports, J: J2, autos: () => quietos.L, flota: () => [quietos, mueven], G: G2, K: K2, E: E2, R: R2, cam, irA, ponHora, cuadro, andar, empezar, abreMapa, mira: mira_, info: () => post.stat, post, soles, mundo: () => mundo, REP, pie, giro: () => [giro, incl, suave], nivel: (n2) => ponNivel(n2), modo: (m2) => m2 ? modo = m2 : modo };
     } catch (e2) {
       console.error(e2);
       b2.textContent = "No se pudo armar el pueblo. Recargá la página";

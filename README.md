@@ -5,7 +5,8 @@ Juego en primera persona para recorrer en bici Oro Verde, Entre Ríos.
 **Jugar:** https://jjuradok.github.io/oro-verde-en-bici/
 
 - Flechas o WASD para andar, espacio para frenar
-- M mapa, T hora del día, G gráficos, N silenciar
+- M mapa, T momento del día, G menú, N sonido
+- En el celular: palanca, o giroscopio desde el menú
 
 Es una aproximación hecha a partir de mapas y referencias visuales; no es un relevamiento oficial.
 
