@@ -27417,7 +27417,7 @@ vMapUv.x=(vMapUv.x+floor(fract(instanceMatrix[3].x*.37+instanceMatrix[3].z*.21)*
       for (const [s2, e2] of [[508, 1.1], [516.9, 0.85], [524.4, 1.15], [532.7, 0.62], [539, 0.6]]) ar2(s2, -1, 5.3, "seca", e2);
       {
         const d2 = dir(524.6);
-        estac.push([...P2(524.6, -1, 2.3), -d2[0], -d2[1], "c400", "#ea5a00"]);
+        estac.push([...P2(524.6, -1, 1.86), -d2[0], -d2[1], "c400", "#ea6c00"]);
       }
       q2 = E3(539.9);
       r2 = cs2(545.4, 553.6, 14, 10, 3, "#f1f0ec", { f: "w.pw", te: "sin" });
@@ -45743,7 +45743,7 @@ void main(){vec2 p=w.xz;float e=.18,a=al(p),dist=length(cameraPosition-w),k=.27/
     pick: { L: [-2.6, 2.55], w: 0.91, r: 0.38, zw: [-1.55, 1.62], yb: 0.4, cin: [[-2.6, 1.02], [-0.8, 1.06], [0.9, 1.05], [1.6, 1.02], [2.55, 0.8]], techo: [[-2.6, 1.03], [-0.86, 1.07], [-0.78, 1.1], [-0.55, 1.66], [-0.2, 1.73], [0.4, 1.72], [0.75, 1.66], [1.45, 1.15], [2, 1.06], [2.45, 0.93], [2.55, 0.81]], ws: [1.45, 0.75], rw: [-0.55, -0.78], b: 0.12, c: -0.42, caja: [-2.5, -0.92] },
     furgon: { L: [-2.05, 2.05], w: 0.87, r: 0.31, zw: [-1.3, 1.36], yb: 0.25, cin: [[-2.05, 0.94], [-0.6, 0.97], [0.7, 0.93], [1.4, 0.87], [2.05, 0.68]], techo: [[-2.05, 0.98], [-2.02, 1.4], [-1.93, 1.74], [-1.4, 1.8], [0, 1.8], [0.4, 1.7], [1.15, 1.02], [1.6, 0.94], [1.95, 0.8], [2.05, 0.7]], ws: [1.15, 0.4], rw: [-1.93, -2.02], b: -0.28, c: -0.36 },
     // sedán compacto argentino de 1969: caja recta, capó largo, cuatro faros y cromados
-    c400: { clas: true, L: [-2.24, 2.24], w: 0.9, r: 0.325, zw: [-1.13, 1.66], yb: 0.25, cin: [[-2.24, 0.87], [-1.8, 0.94], [-1.13, 0.97], [0.6, 0.97], [1.3, 0.945], [2.24, 0.83]], techo: [[-2.24, 0.885], [-2.19, 0.965], [-1.9, 1], [-1.27, 1.035], [-0.9, 1.36], [-0.6, 1.42], [-0.1, 1.438], [0.3, 1.42], [0.5, 1.38], [0.97, 1.045], [1.4, 1.015], [1.95, 0.95], [2.19, 0.9], [2.24, 0.845]], ws: [0.97, 0.5], rw: [-0.9, -1.27], b: -0.06, c: -0.84 }
+    c400: { clas: true, L: [-2.31, 2.25], w: 0.9, r: 0.325, zw: [-1.132, 1.662], yb: 0.25, cin: [[-2.31, 0.755], [-2.1, 0.845], [-1.7, 0.925], [-1.27, 0.955], [-0.5, 0.955], [0.9, 0.95], [1.4, 0.925], [1.85, 0.865], [2.1, 0.81], [2.25, 0.755]], techo: [[-2.31, 0.775], [-2.27, 0.84], [-2.16, 0.893], [-1.9, 0.965], [-1.6, 1.02], [-1.27, 1.04], [-0.93, 1.355], [-0.86, 1.39], [-0.6, 1.427], [-0.2, 1.443], [0.1, 1.44], [0.34, 1.415], [0.5, 1.365], [0.92, 1.025], [1.1, 1.028], [1.5, 0.995], [1.75, 0.955], [2, 0.893], [2.14, 0.845], [2.22, 0.805], [2.25, 0.77]], ws: [0.92, 0.5], rw: [-0.93, -1.27], b: -0.09, c: -0.84 }
   };
   var MODELOS = Object.keys(TIPOS);
   var M4 = class {
@@ -45792,7 +45792,7 @@ void main(){vec2 p=w.xz;float e=.18,a=al(p),dist=length(cameraPosition-w),k=.27/
   var LL = [0.42, 0.44, 0.45];
   function modeloAuto(tipo, niv) {
     const det = niv > 1, min = niv < 1, mini2 = niv < 0;
-    const t2 = TIPOS[tipo], cl2 = t2.clas, [z0, z1] = t2.L, cin = curva(t2.cin), tec = curva(t2.techo), R3 = t2.r + (tipo == "pick" ? 0.075 : 0.058), cu2 = new M4(), vi2 = new M4(), fo2 = new M4();
+    const t2 = TIPOS[tipo], cl2 = t2.clas, [z0, z1] = t2.L, cin = curva(t2.cin), tec = curva(t2.techo), R3 = t2.r + (tipo == "pick" ? 0.075 : 0.058), RY = cl2 ? 0.305 : R3, cu2 = new M4(), vi2 = new M4(), fo2 = new M4();
     const Z2 = /* @__PURE__ */ new Set(), mete = (a2, b2, n2) => {
       for (let i2 = 0; i2 <= n2; i2++) Z2.add(+mez2(a2, b2, i2 / n2).toFixed(4));
     };
@@ -45803,24 +45803,24 @@ void main(){vec2 p=w.xz;float e=.18,a=al(p),dist=length(cameraPosition-w),k=.27/
     }
     if (!mini2) for (const w2 of t2.zw) for (let i2 = 0; i2 <= (det ? 14 : min ? 4 : 6); i2++) Z2.add(+(w2 - Math.cos(i2 / (det ? 14 : min ? 4 : 6) * Math.PI) * R3).toFixed(4));
     if (!mini2) mete(z0 + 0.16, z1 - 0.2, det ? 26 : min ? 3 : 9);
-    for (const q2 of mini2 ? [...t2.ws, ...t2.rw] : [...t2.ws, ...t2.rw, t2.b - 0.05, t2.b + 0.05, t2.c]) Z2.add(q2);
+    for (const q2 of mini2 ? [...t2.ws, ...t2.rw] : [...t2.ws, ...t2.rw, t2.b - 0.05, t2.b + 0.05, t2.c, ...cl2 ? [-0.885, -0.655, -0.135, -0.045, 0.475, 0.7] : []]) Z2.add(q2);
     const z2 = [...Z2].filter((v4) => v4 >= z0 && v4 <= z1).sort((a2, b2) => a2 - b2).filter((v4, i2, a2) => !i2 || v4 - a2[i2 - 1] > 0.012);
     const pun = (q2) => {
       const a2 = lim3((q2 - (z1 - 0.55)) / 0.55, 0, 1), b2 = lim3((z0 + 0.4 - q2) / 0.4, 0, 1);
       return cl2 ? 1 - 0.045 * Math.pow(a2, 2.2) - 0.055 * Math.pow(b2, 2) : 1 - 0.2 * Math.pow(a2, 2.6) - 0.13 * Math.pow(b2, 2.8);
     };
     const base2 = (q2) => {
-      let y2 = cl2 ? t2.yb + 0.05 * Math.pow(lim3((q2 - (z1 - 0.3)) / 0.3, 0, 1), 2) + 0.1 * Math.pow(lim3((z0 + 0.5 - q2) / 0.5, 0, 1), 2) : t2.yb + 0.1 * Math.pow(lim3((q2 - (z1 - 0.3)) / 0.3, 0, 1), 2) + 0.13 * Math.pow(lim3((z0 + 0.3 - q2) / 0.3, 0, 1), 2);
+      let y2 = cl2 ? t2.yb + 0.09 * ss2(2, 2.2, q2) + 0.07 * ss2(-1.45, -1.6, q2) + 0.07 * ss2(-1.7, z0, q2) : t2.yb + 0.1 * Math.pow(lim3((q2 - (z1 - 0.3)) / 0.3, 0, 1), 2) + 0.13 * Math.pow(lim3((z0 + 0.3 - q2) / 0.3, 0, 1), 2);
       if (!mini2) for (const w2 of t2.zw) {
         const d2 = Math.abs(q2 - w2);
-        if (d2 < R3) y2 = Math.max(y2, t2.r + Math.sqrt(R3 * R3 - d2 * d2));
+        if (d2 < R3) y2 = Math.max(y2, t2.r + RY / R3 * Math.sqrt(R3 * R3 - d2 * d2));
       }
       return y2;
     };
     const nl2 = det ? 8 : mini2 ? 1 : min ? 2 : 4, ng = det ? 5 : 3, nt2 = det ? 5 : min ? 1 : 2, fg = det ? [0, 0.3, 0.6, 0.9, 1] : mini2 ? [0, 0.88, 1] : [0, 0.86, 1];
     const lat = (q2, y2) => {
       const w2 = t2.w * pun(q2), c2 = cin(q2), h2 = lim3((y2 - t2.yb) / (c2 - t2.yb), 0, 1);
-      if (cl2) return w2 * (0.945 + 0.055 * Math.sin(Math.min(1, h2 * 1.35) * 1.5708) - 0.03 * ss2(0.86, 1, h2) + 0.012 * ss2(0.66, 0.72, h2) * (1 - ss2(0.72, 0.84, h2)));
+      if (cl2) return w2 * (0.945 + 0.055 * Math.sin(Math.min(1, h2 * 1.35) * 1.5708) - 0.03 * ss2(0.86, 1, h2) + 0.018 * ss2(0.64, 0.7, h2) * (1 - ss2(0.72, 0.84, h2)));
       return w2 * (0.93 + 0.07 * Math.sin(Math.min(1, h2 * 1.5) * 1.5708) - 0.045 * ss2(0.68, 1, h2) + 8e-3 * ss2(0.58, 0.62, h2) * (1 - ss2(0.62, 0.7, h2)));
     };
     const sec = (q2) => {
@@ -45829,7 +45829,7 @@ void main(){vec2 p=w.xz;float e=.18,a=al(p),dist=length(cameraPosition-w),k=.27/
         const y2 = mez2(Math.min(b2, c2 - 0.02), c2, k2 / nl2);
         P2.push([lat(q2, y2), y2]);
       }
-      const wr2 = mez2(lat(q2, c2) * 0.955, w2 * (cl2 ? 0.765 : 0.72), ss2(0.02, 0.52, g2));
+      const wr2 = mez2(lat(q2, c2) * 0.955, w2 * (cl2 ? 0.785 : 0.72), ss2(0.02, 0.52, g2));
       for (let k2 = 1; k2 < fg.length; k2++) {
         const f2 = fg[k2];
         P2.push([mez2(lat(q2, c2) * 0.985, wr2, f2) + Math.sin(f2 * Math.PI) * 0.012 * g2, c2 + g2 * f2]);
@@ -45848,7 +45848,7 @@ void main(){vec2 p=w.xz;float e=.18,a=al(p),dist=length(cameraPosition-w),k=.27/
       if (t2.caja && m2 < t2.caja[1] + 0.1) return 0;
       const enWs = m2 < t2.ws[0] && m2 > t2.ws[1], enRw = m2 < t2.rw[0] && m2 > t2.rw[1];
       if (k2 < iT) {
-        if (g2 < 0.05 || k2 == iT - 1) return 0;
+        if (cl2 || g2 < 0.05 || k2 == iT - 1) return 0;
         if (tipo == "furgon" && m2 < t2.c) return 0;
         if (Math.abs(m2 - t2.b) < 0.05) return 2;
         if (m2 > t2.rw[1] + 0.02 && m2 < t2.ws[0] - 0.06) return cl2 && m2 < t2.c ? 0 : m2 < t2.c + 0.06 && m2 > t2.c - 0.03 && tipo != "pick" ? 0 : 1;
@@ -45858,7 +45858,7 @@ void main(){vec2 p=w.xz;float e=.18,a=al(p),dist=length(cameraPosition-w),k=.27/
       return 0;
     };
     for (const s2 of [-1, 1]) for (let i2 = 0; i2 < z2.length - 1; i2++) for (let k2 = 0; k2 < np2 - 1; k2++) {
-      const c2 = clase(z2[i2], z2[i2 + 1], k2), m2 = c2 == 1 || c2 == 2 ? vi2 : cu2, col2 = c2 == 1 ? VI : c2 == 2 ? NE : PA, v4 = (a2, b2) => m2.v(s2 * S2[a2][b2][0], S2[a2][b2][1], z2[a2], col2, (S2[a2][b2][0] < 1e-4 ? 0 : s2) + "|" + a2 + "|" + b2 + "|" + c2), A2 = v4(i2, k2), B2 = v4(i2 + 1, k2), C_ = v4(i2 + 1, k2 + 1), D4 = v4(i2, k2 + 1);
+      const c2 = clase(z2[i2], z2[i2 + 1], k2), m2 = c2 == 1 || c2 == 2 ? vi2 : cu2, col2 = c2 == 1 ? VI : c2 == 2 ? NE : PA, v4 = (a2, b2) => m2.v(s2 * S2[a2][b2][0], S2[a2][b2][1], z2[a2], col2, (S2[a2][b2][0] < 1e-4 ? 0 : s2) + "|" + a2 + "|" + b2 + "|" + c2 + (cl2 && k2 < iG ? "L" : "")), A2 = v4(i2, k2), B2 = v4(i2 + 1, k2), C_ = v4(i2 + 1, k2 + 1), D4 = v4(i2, k2 + 1);
       s2 > 0 ? m2.cara(A2, D4, C_, B2) : m2.cara(A2, B2, C_, D4);
     }
     for (const e2 of [0, z2.length - 1]) {
@@ -45869,23 +45869,23 @@ void main(){vec2 p=w.xz;float e=.18,a=al(p),dist=length(cameraPosition-w),k=.27/
       e2 ? cu2.i.push(c2, L3[L3.length - 1], L3[0]) : cu2.i.push(c2, L3[0], L3[L3.length - 1]);
     }
     if (mini2) for (const w2 of t2.zw) for (const s2 of [-1, 1]) {
-      const x2 = s2 * (lat(w2, 0.6) + 0.012), c2 = vi2.v(x2, t2.r, w2, [0.1, 0.105, 0.11]), P2 = (i2) => vi2.v(x2, t2.r + Math.sin(i2 * 1.0472) * (i2 < 0 ? 0 : R3 * 0.98), w2 + Math.cos(i2 * 1.0472) * R3 * 0.98, NE);
+      const x2 = s2 * (lat(w2, 0.6) + 0.012), c2 = vi2.v(x2, t2.r, w2, [0.1, 0.105, 0.11]), P2 = (i2) => vi2.v(x2, t2.r + Math.sin(i2 * 1.0472) * (i2 < 0 ? 0 : RY * 0.98), w2 + Math.cos(i2 * 1.0472) * R3 * 0.98, NE);
       for (let i2 = 0; i2 < 6; i2++) s2 > 0 ? vi2.i.push(c2, P2(i2 + 1), P2(i2)) : vi2.i.push(c2, P2(i2), P2(i2 + 1));
     }
     else vi2.caja(-t2.w * 0.88, t2.yb + 0.02, z0 + 0.25, t2.w * 1.76, 0.1, z1 - z0 - 0.5, NE);
     if (!mini2) for (const w2 of t2.zw) for (const s2 of [-1, 1]) {
       const n2 = det ? 12 : min ? 3 : 6;
       for (let i2 = 0; i2 < n2; i2++) {
-        const a2 = i2 / n2 * Math.PI, b2 = (i2 + 1) / n2 * Math.PI, P2 = (g2, x2) => vi2.v(s2 * x2, t2.r + Math.sin(g2) * R3 * 0.995, w2 + Math.cos(g2) * R3 * 0.995, NE), X3 = lat(w2, 0.6) - 4e-3;
+        const a2 = i2 / n2 * Math.PI, b2 = (i2 + 1) / n2 * Math.PI, P2 = (g2, x2) => vi2.v(s2 * x2, t2.r + Math.sin(g2) * RY * 0.995, w2 + Math.cos(g2) * R3 * 0.995, NE), X3 = lat(w2, 0.6) - 4e-3;
         const f2 = [P2(a2, X3), P2(b2, X3), P2(b2, X3 - 0.3), P2(a2, X3 - 0.3)];
         s2 > 0 ? vi2.cara(...f2) : vi2.cara(...f2.reverse());
       }
       const X2 = s2 * (lat(w2, 0.6) - 0.29), c2 = vi2.v(X2, t2.r, w2, NE);
       for (let i2 = 0; i2 < n2; i2++) {
-        const a2 = i2 / n2 * Math.PI, b2 = (i2 + 1) / n2 * Math.PI, P2 = (g2) => vi2.v(X2, t2.r + Math.sin(g2) * R3, w2 + Math.cos(g2) * R3, NE);
+        const a2 = i2 / n2 * Math.PI, b2 = (i2 + 1) / n2 * Math.PI, P2 = (g2) => vi2.v(X2, t2.r + Math.sin(g2) * RY, w2 + Math.cos(g2) * R3, NE);
         s2 > 0 ? vi2.i.push(c2, P2(b2), P2(a2)) : vi2.i.push(c2, P2(a2), P2(b2));
       }
-      const xo2 = s2 * (lat(w2, t2.r + R3 * 0.5) - 0.012), m2 = det ? 26 : min ? 8 : 12, an2 = 0.19, anillo = (x0, r0, x1, r1, col2, flat = true) => {
+      const xo2 = s2 * (lat(w2, t2.r + R3 * 0.5) - (cl2 ? 0.035 : 0.012)), m2 = det ? 26 : min ? 8 : 12, an2 = 0.19, anillo = (x0, r0, x1, r1, col2, flat = true) => {
         for (let i2 = 0; i2 < m2; i2++) {
           const a2 = i2 / m2 * 6.2832, b2 = (i2 + 1) / m2 * 6.2832, k2 = flat ? void 0 : 0, P2 = (x2, r3, g2) => vi2.v(x2, t2.r + Math.sin(g2) * r3, w2 + Math.cos(g2) * r3, col2);
           const f2 = [P2(x0, r0, a2), P2(x0, r0, b2), P2(x1, r1, b2), P2(x1, r1, a2)];
@@ -45907,15 +45907,20 @@ void main(){vec2 p=w.xz;float e=.18,a=al(p),dist=length(cameraPosition-w),k=.27/
       }
       const ry = cl2 ? 0 : det ? 10 : min ? 0 : 5;
       if (cl2 && !min) {
-        const CR = [0.66, 0.68, 0.7];
-        anillo(xo2 - s2 * 0.014, ri2 * 1.02, xo2 - s2 * 0.012, ri2 * 0.8, CR);
-        anillo(xo2 - s2 * 0.012, ri2 * 0.8, xo2 - s2 * 0.034, ri2 * 0.76, GR2);
-        anillo(xo2 - s2 * 0.034, ri2 * 0.76, xo2 - s2 * 0.03, ri2 * 0.5, [0.3, 0.31, 0.32]);
-        anillo(xo2 - s2 * 0.02, ri2 * 0.5, xo2 - s2 * 2e-3, ri2 * 0.36, CR);
-        anillo(xo2 - s2 * 2e-3, ri2 * 0.36, xo2 + s2 * 8e-3, ri2 * 0.16, CR);
-        anillo(xo2 + s2 * 8e-3, ri2 * 0.16, xo2 + s2 * 0.01, 0, [0.12, 0.125, 0.13]);
-        if (det) for (let i2 = 0; i2 < 10; i2++) {
-          const g2 = i2 * 0.6283, q2 = (rr2, h2) => vi2.v(xo2 - s2 * 0.029, t2.r + Math.sin(g2 + h2) * rr2, w2 + Math.cos(g2 + h2) * rr2, NE), f2 = [q2(ri2 * 0.54, -0.16), q2(ri2 * 0.54, 0.16), q2(ri2 * 0.72, 0.17), q2(ri2 * 0.72, -0.17)];
+        const CR = [0.6, 0.62, 0.64], G1 = [0.16, 0.165, 0.17], an22 = (a2, b2, c3, d2, k2) => anillo(xo2 - s2 * a2, ri2 * b2, xo2 - s2 * c3, ri2 * d2, k2);
+        an22(0.012, 1.04, 6e-3, 0.96, CR);
+        an22(6e-3, 0.96, 0.02, 0.86, CR);
+        an22(0.02, 0.86, 0.05, 0.8, GR2);
+        an22(0.05, 0.8, 0.042, 0.6, G1);
+        an22(0.042, 0.6, 0.03, 0.57, GR2);
+        an22(0.03, 0.57, 0.012, 0.52, CR);
+        an22(0.012, 0.52, 0.012, 0.44, [0.3, 0.31, 0.32]);
+        an22(0.012, 0.44, 2e-3, 0.38, CR);
+        an22(2e-3, 0.38, 3e-3, 0.3, [0.25, 0.26, 0.27]);
+        an22(3e-3, 0.3, -6e-3, 0.2, CR);
+        an22(-6e-3, 0.2, -0.012, 0, CR);
+        if (det) for (let i2 = 0; i2 < 3; i2++) {
+          const g2 = i2 * 2.0944 + 0.5, q2 = (rr2, h2, x2) => vi2.v(x2, t2.r + Math.sin(g2 + h2) * rr2, w2 + Math.cos(g2 + h2) * rr2, CR), f2 = [q2(ri2 * 0.1, -0.9, xo2 + s2 * 0.014), q2(ri2 * 0.1, 0.9, xo2 + s2 * 0.014), q2(ri2 * 0.54, 0.07, xo2 + s2 * 2e-3), q2(ri2 * 0.54, -0.07, xo2 + s2 * 2e-3)];
           s2 > 0 ? vi2.cara(...f2.reverse()) : vi2.cara(...f2);
         }
       }
@@ -45950,166 +45955,250 @@ void main(){vec2 p=w.xz;float e=.18,a=al(p),dist=length(cameraPosition-w),k=.27/
       return fin();
     }
     function clasico() {
-      const CR = [0.66, 0.68, 0.7], CO2 = [0.4, 0.41, 0.42], RO2 = [0.3, 0.012, 0.01], AM = [0.62, 0.2, 0.02], BL3 = [0.8, 0.82, 0.8], yG0 = 0.57, yG1 = 0.775, nB = det ? 12 : min ? 2 : 6;
+      const CR = [0.6, 0.62, 0.64], CO2 = [0.36, 0.37, 0.385], RO2 = [0.26, 8e-3, 8e-3], AM = [0.55, 0.16, 0.015], BL3 = [0.75, 0.77, 0.75], VC = [0.03, 0.042, 0.046], nB = det ? 14 : min ? 3 : 7;
       const inv = (q2, y2) => {
         const c2 = cin(q2), y1 = Math.max(tec(q2), c2 + 4e-3), g2 = y1 - c2, w2 = t2.w * pun(q2), f2 = lim3((y2 - c2) / g2, 0, 1);
-        return mez2(lat(q2, c2) * 0.985, mez2(lat(q2, c2) * 0.955, w2 * 0.765, ss2(0.02, 0.52, g2)), f2) + Math.sin(f2 * Math.PI) * 0.012 * g2;
+        return mez2(lat(q2, c2) * 0.985, mez2(lat(q2, c2) * 0.955, w2 * 0.785, ss2(0.02, 0.52, g2)), f2) + Math.sin(f2 * Math.PI) * 0.012 * g2;
       };
-      const tira = (za2, zb, ya2, yb, c2, n2 = 6, of = 6e-3) => {
+      const lado2 = (f2, s2) => s2 > 0 ? [f2[3], f2[2], f2[1], f2[0]] : f2;
+      const pano = (za2, zb, y0, zc2, zd2, y1, c2, of, nx = det ? 4 : min ? 1 : 3, ny = det ? 4 : min ? 1 : 3) => {
+        for (const s2 of [-1, 1]) for (let i2 = 0; i2 < nx; i2++) for (let j2 = 0; j2 < ny; j2++) {
+          const P2 = (u2, v4) => {
+            const q2 = mez2(mez2(za2, zb, u2), mez2(zc2, zd2, u2), v4), y2 = mez2(y0, y1, v4);
+            return vi2.v(s2 * (inv(q2, y2) + of), y2, q2, c2);
+          }, a2 = i2 / nx, b2 = (i2 + 1) / nx, d2 = j2 / ny, e2 = (j2 + 1) / ny;
+          vi2.cara(...lado2([P2(a2, d2), P2(b2, d2), P2(b2, e2), P2(a2, e2)], s2));
+        }
+      };
+      const cinta2 = (z0_, y0, z1_, y1, an2, c2, of = 0.011, n2 = det ? 4 : 2) => {
+        const l2 = Math.hypot(z1_ - z0_, y1 - y0), nz = -(y1 - y0) / l2 * an2 / 2, ny = (z1_ - z0_) / l2 * an2 / 2;
         for (const s2 of [-1, 1]) for (let i2 = 0; i2 < n2; i2++) {
-          const a2 = mez2(za2, zb, i2 / n2), b2 = mez2(za2, zb, (i2 + 1) / n2), f2 = [[a2, ya2(a2)], [b2, ya2(b2)], [b2, yb(b2)], [a2, yb(a2)]].map(([q2, y2]) => vi2.v(s2 * (inv(q2, y2) + of), y2, q2, c2));
-          s2 > 0 ? vi2.cara(...f2.reverse()) : vi2.cara(...f2);
+          const P2 = (u2, k2) => {
+            const q2 = mez2(z0_, z1_, u2) + nz * k2, y2 = mez2(y0, y1, u2) + ny * k2;
+            return vi2.v(s2 * (inv(q2, y2) + of), y2, q2, c2);
+          }, a2 = i2 / n2, b2 = (i2 + 1) / n2;
+          const f2 = [P2(a2, -1), P2(b2, -1), P2(b2, 1), P2(a2, 1)];
+          z1_ > z0_ || z1_ == z0_ && y1 < y0 ? vi2.cara(...lado2(f2, s2)) : vi2.cara(...lado2(f2, -s2));
         }
       };
-      const para = (e2, y0, y1) => {
-        const zp2 = e2 > 0 ? z1 : z0, X2 = [];
-        for (let i2 = -nB; i2 <= nB; i2++) {
-          const u2 = i2 / nB, x2 = u2 * 0.925, a2 = Math.abs(u2);
-          X2.push([x2, zp2 + e2 * (0.125 - 0.05 * a2 * a2 - 0.19 * Math.pow(ss2(0.9, 1, a2), 1) * 1)]);
+      const Y02 = 0.975, Y12 = 1.318;
+      const F2 = [-0.045, 0.7, -0.045, 0.475], T_ = [-0.885, -0.135, -0.655, -0.135];
+      for (const w2 of [F2, T_]) {
+        pano(w2[0], w2[1], Y02, w2[2], w2[3], Y12, VC, det ? 6e-3 : 0.014);
+        if (!min) {
+          const g2 = 0.02;
+          cinta2(w2[0], Y02, w2[1], Y02, g2, CR);
+          cinta2(w2[2], Y12, w2[3], Y12, g2, CR);
+          cinta2(w2[0], Y02, w2[2], Y12, g2, CR);
+          cinta2(w2[1], Y02, w2[3], Y12, g2, CR);
         }
-        for (const s2 of [-1, 1]) {
-          const k2 = s2 * 0.93;
-          X2[s2 < 0 ? 0 : X2.length - 1] = [k2, zp2 - e2 * 0.02];
-        }
-        const ext2 = [[-0.925, zp2 - e2 * 0.3], ...X2, [0.925, zp2 - e2 * 0.3]], ym2 = mez2(y0, y1, 0.45);
-        for (let i2 = 0; i2 < ext2.length - 1; i2++) {
-          const [a2, b2] = [ext2[i2], ext2[i2 + 1]], F2 = (p2, y2, d2) => vi2.v(p2[0] - (Math.abs(p2[0]) > 0.92 ? Math.sign(p2[0]) * d2 * 0.5 : 0), y2, p2[1] - e2 * d2, CR), tr3 = (ya2, da2, yb, db) => {
-            const f2 = [F2(a2, ya2, da2), F2(b2, ya2, da2), F2(b2, yb, db), F2(a2, yb, db)];
-            e2 > 0 ? vi2.cara(...f2) : vi2.cara(...f2.reverse());
-          };
-          tr3(y0, 0.03, ym2, 0);
-          tr3(ym2, 0, y1 - 0.02, 4e-3);
-          tr3(y1 - 0.02, 4e-3, y1, 0.03);
-          tr3(y1, 0.03, y1, 0.14);
+      }
+      if (!min) {
+        cinta2(0.445, Y02, 0.445, Y12, 0.018, CR, 0.013);
+        cinta2(-0.655, Y02, -0.655, Y12, 0.016, CR, 0.013);
+        cinta2(-0.7, 1.347, 0.46, 1.347, 0.014, CR, 0.016, det ? 8 : 3);
+      }
+      const fr3 = (m2, x0, x1, y0, y1, z3, c2, e2 = 1) => {
+        const X2 = x0 < 0 && x1 > 0 ? [x0, 0, x1] : [x0, x1];
+        for (let i2 = 0; i2 < X2.length - 1; i2++) {
+          const f2 = [m2.v(X2[i2], y0, z3, c2), m2.v(X2[i2 + 1], y0, z3, c2), m2.v(X2[i2 + 1], y1, z3, c2), m2.v(X2[i2], y1, z3, c2)];
+          e2 > 0 ? m2.cara(...f2) : m2.cara(f2[3], f2[2], f2[1], f2[0]);
         }
       };
-      para(1, 0.37, 0.53);
-      para(-1, 0.39, 0.55);
-      const disco2 = (m2, x2, y2, q2, r2, c2, n2, e2 = 1) => {
+      const disc = (m2, x2, y2, q2, r2, c2, n2, e2 = 1) => {
         const o2 = m2.v(x2, y2, q2, c2);
         for (let i2 = 0; i2 < n2; i2++) {
           const a2 = i2 / n2 * 6.2832, b2 = (i2 + 1) / n2 * 6.2832, A2 = m2.v(x2 + Math.cos(a2) * r2, y2 + Math.sin(a2) * r2, q2, c2), B2 = m2.v(x2 + Math.cos(b2) * r2, y2 + Math.sin(b2) * r2, q2, c2);
           e2 > 0 ? m2.i.push(o2, A2, B2) : m2.i.push(o2, B2, A2);
         }
       };
-      frente2(vi2, -0.845, 0.845, yG0 - 0.018, yG1 + 0.018, z1 + 6e-3, CO2);
-      frente2(vi2, -0.5, 0.5, yG0, yG1, z1 + 0.012, NE);
-      if (!min) {
-        for (let i2 = 1; i2 < (det ? 9 : 4); i2++) {
-          const y2 = mez2(yG0, yG1, i2 / (det ? 9 : 4));
-          frente2(vi2, -0.49, 0.49, y2 - 3e-3, y2 + 3e-3, z1 + 0.018, [0.3, 0.31, 0.32]);
-        }
-        frente2(vi2, -0.845, 0.845, yG1 + 4e-3, yG1 + 0.02, z1 + 0.022, CR);
-        frente2(vi2, -0.845, 0.845, yG0 - 0.02, yG0 - 6e-3, z1 + 0.022, CR);
-        for (const x2 of [-0.5, 0.5]) frente2(vi2, x2 - 8e-3, x2 + 8e-3, yG0 - 0.01, yG1 + 0.01, z1 + 0.022, CR);
-      }
-      for (const s2 of [-1, 1]) {
-        const a2 = s2 > 0 ? 0.515 : -0.832;
-        frente2(vi2, a2, a2 + 0.317, yG0 + 4e-3, yG1 - 4e-3, z1 + 0.014, [0.07, 0.072, 0.075]);
-        if (!min) for (const x2 of [a2 + 0.083, a2 + 0.234]) disco2(vi2, x2, (yG0 + yG1) / 2, z1 + 0.018, 0.078, CR, det ? 20 : 10);
-        for (const x2 of [a2 + 0.083, a2 + 0.234]) disco2(fo2, x2, (yG0 + yG1) / 2, z1 + 0.023, 0.066, [0.7, 0.73, 0.72], det ? 20 : min ? 6 : 10);
-        if (det) for (const x2 of [a2 + 0.083, a2 + 0.234]) disco2(vi2, x2, (yG0 + yG1) / 2, z1 + 0.0245, 0.012, [0.45, 0.46, 0.46], 8);
-      }
-      if (!min) {
-        for (const s2 of [-1, 1]) {
-          const a2 = s2 > 0 ? 0.56 : -0.75;
-          frente2(vi2, a2, a2 + 0.19, 0.425, 0.47, z1 + 0.1, AM);
-        }
-        for (const s2 of [-1, 1]) vi2.caja(s2 * 0.4 - 0.028, 0.35, z1 + 0.085, 0.056, 0.23, 0.075, CR);
-      }
-      frente2(vi2, -0.19, 0.19, 0.385, 0.495, z1 + 0.135, NE);
-      if (det) for (const [y2, h2] of [[0.388, 6e-3], [0.486, 6e-3]]) frente2(vi2, -0.184, 0.184, y2, y2 + h2, z1 + 0.138, BL3);
-      const yT0 = 0.61, yT1 = 0.765;
-      frente2(vi2, -0.855, 0.855, yT0 - 0.016, yT1 + 0.016, z0 - 6e-3, CO2);
-      frente2(vi2, -0.47, 0.47, yT0 + 0.012, yT1 - 0.012, z0 - 0.013, [0.085, 0.088, 0.092]);
-      for (const s2 of [-1, 1]) {
-        const a2 = s2 > 0 ? 0.5 : -0.83;
-        frente2(vi2, a2, a2 + 0.33, yT0 + 0.012, yT1 - 0.012, z0 - 0.013, RO2);
-        if (det) {
-          frente2(vi2, a2 + 0.02, a2 + 0.31, (yT0 + yT1) / 2 - 3e-3, (yT0 + yT1) / 2 + 3e-3, z0 - 0.017, [0.16, 0.02, 0.018]);
-          frente2(vi2, a2 - 6e-3, a2 + 4e-3, yT0, yT1, z0 - 0.018, CR);
-          disco2(vi2, a2 + 0.165, (yT0 + yT1) / 2 + 0.03, z0 - 0.016, 0.016, [0.5, 0.05, 0.03], 8, -1);
-        }
-      }
-      if (!min) {
-        frente2(vi2, -0.855, 0.855, yT1 + 4e-3, yT1 + 0.022, z0 - 0.02, CR);
-        frente2(vi2, -0.855, 0.855, yT0 - 0.022, yT0 - 4e-3, z0 - 0.02, CR);
-        for (const s2 of [-1, 1]) {
-          frente2(vi2, s2 * 0.846 - 0.01, s2 * 0.846 + 0.01, yT0 - 0.02, yT1 + 0.02, z0 - 0.02, CR);
-          vi2.caja(s2 * 0.55 - 0.022, 0.27, z0 - 0.06, 0.044, 0.044, 0.2, [0.1, 0.1, 0.1]);
-        }
-        parche(vi2, z0 + 5e-3, z0 + 0.03, yT0 - 0.02, 0.84, CR, 4e-3, 1);
-      }
-      frente2(vi2, -0.19, 0.19, 0.41, 0.52, z0 - 0.135, NE);
-      if (det) for (const y2 of [0.413, 0.511]) frente2(vi2, -0.184, 0.184, y2, y2 + 6e-3, z0 - 0.138, BL3);
-      if (min) return;
-      const R22 = R3 + 0.015, jun = (q2, ya2, yb) => parche(vi2, q2 - 4e-3, q2 + 4e-3, ya2, yb, NE, 25e-4, 1);
-      parche(vi2, t2.zw[0] + R22, t2.zw[1] - R22, t2.yb + 0.012, t2.yb + 0.05, CR, 6e-3, det ? 10 : 4);
-      for (const s2 of [-1, 1]) for (const w2 of t2.zw) {
-        const n2 = det ? 18 : 8;
+      const aroF = (x2, y2, za2, ra2, zb, rb, c2, n2) => {
         for (let i2 = 0; i2 < n2; i2++) {
-          const a2 = mez2(0.06, Math.PI - 0.06, i2 / n2), b2 = mez2(0.06, Math.PI - 0.06, (i2 + 1) / n2), P2 = (g2, r2) => {
-            const y2 = t2.r + Math.sin(g2) * r2, q2 = w2 + Math.cos(g2) * r2;
-            return vi2.v(s2 * (lat(q2, Math.min(y2, cin(q2) - 0.03)) + 5e-3), y2, q2, CR);
-          }, f2 = [P2(a2, R3), P2(b2, R3), P2(b2, R3 + 0.014), P2(a2, R3 + 0.014)];
-          s2 > 0 ? vi2.cara(...f2.reverse()) : vi2.cara(...f2);
+          const a2 = i2 / n2 * 6.2832, b2 = (i2 + 1) / n2 * 6.2832, P2 = (g2, r2, q2) => vi2.v(x2 + Math.cos(g2) * r2, y2 + Math.sin(g2) * r2, q2, c2);
+          vi2.cara(P2(a2, ra2, za2), P2(b2, ra2, za2), P2(b2, rb, zb), P2(a2, rb, zb));
+        }
+      };
+      const mol = (x0, x1, y0, y1, z3, d2, c2) => {
+        if (x0 < 0 && x1 > 0) {
+          mol(x0, 0, y0, y1, z3, d2, c2);
+          mol(0, x1, y0, y1, z3, d2, c2);
+          return;
+        }
+        vi2.caja(x0, y0, Math.min(z3, z3 + d2), x1 - x0, y1 - y0, Math.abs(d2), c2);
+      };
+      const g0 = 0.562, g1 = 0.745, zf = z1;
+      fr3(vi2, -0.85, 0.85, g0 - 0.012, g1 + 8e-3, zf + 3e-3, NE);
+      if (!min) {
+        const n2 = det ? 10 : 5;
+        for (let i2 = 1; i2 < n2; i2++) {
+          const y2 = mez2(g0, g1, i2 / n2);
+          mol(-0.47, 0.47, y2 - 35e-4, y2 + 35e-4, zf + 4e-3, 0.012, [0.1, 0.103, 0.108]);
+        }
+        mol(-0.862, 0.862, g1 + 4e-3, g1 + 0.024, zf - 0.01, 0.05, CR);
+        mol(-0.862, 0.862, g0 - 0.026, g0 - 8e-3, zf - 0.01, 0.035, CR);
+        for (const s2 of [-1, 1]) mol(s2 > 0 ? 0.846 : -0.862, s2 > 0 ? 0.862 : -0.846, g0 - 0.02, g1 + 0.01, zf - 0.01, 0.045, CR);
+      }
+      for (const s2 of [-1, 1]) {
+        const a2 = s2 > 0 ? 0.478 : -0.842;
+        if (!min) {
+          mol(a2, a2 + 0.364, g0 - 4e-3, g0 + 6e-3, zf + 3e-3, 0.03, CR);
+          mol(a2, a2 + 0.364, g1 - 0.01, g1 + 2e-3, zf + 3e-3, 0.03, CR);
+          for (const k2 of [0, 0.177, 0.354]) mol(a2 + k2, a2 + k2 + 0.01, g0, g1, zf + 3e-3, 0.03, CR);
+          fr3(vi2, a2, a2 + 0.364, g0, g1, zf + 6e-3, [0.025, 0.026, 0.028]);
+        }
+        for (const k2 of [0.0935, 0.2705]) {
+          const x2 = a2 + k2, y2 = (g0 + g1) / 2, n2 = det ? 22 : min ? 6 : 12;
+          if (!min) {
+            aroF(x2, y2, zf + 0.032, 0.081, zf + 0.034, 0.074, CR, n2);
+            aroF(x2, y2, zf + 0.034, 0.074, zf + 0.014, 0.068, CR, n2);
+          }
+          disc(fo2, x2, y2, zf + (min ? 0.02 : 0.018), 0.0685, [0.8, 0.83, 0.81], n2);
+          if (det) {
+            aroF(x2, y2, zf + 0.019, 0.046, zf + 0.0195, 0.043, [0.5, 0.52, 0.52], 14);
+            disc(vi2, x2, y2, zf + 0.0195, 0.011, [0.5, 0.51, 0.51], 8);
+          }
         }
       }
-      const c02 = (q2) => cin(q2) + 6e-3, c12 = (q2) => cin(q2) + 0.022;
-      tira(-1.2, 0.94, c02, c12, CR, det ? 14 : 6);
-      tira(-0.86, 0.5, (q2) => tec(q2) - 0.042, (q2) => tec(q2) - 0.026, CR, det ? 10 : 4);
-      const dv = (q2, w2, c2, inc = 0) => {
+      const t0 = 0.625, t1 = 0.735, zt2 = z0;
+      if (!min) {
+        mol(-0.845, 0.845, t1 + 4e-3, t1 + 0.022, zt2 + 0.01, -0.032, CR);
+        mol(-0.845, 0.845, t0 - 0.016, t0 - 2e-3, zt2 + 0.01, -0.026, CR);
         for (const s2 of [-1, 1]) {
-          const y0 = cin(q2) + 0.02, y1 = tec(q2 - inc) - 0.04, n2 = 3, F2 = (k2, e2) => {
-            const f2 = k2 / n2, z_ = q2 - inc * f2 + e2 * w2 / 2, y2 = mez2(y0, y1, f2);
-            return vi2.v(s2 * (inv(z_, y2) + 7e-3), y2, z_, c2);
+          mol(s2 > 0 ? 0.832 : -0.848, s2 > 0 ? 0.848 : -0.832, t0 - 0.13, t1 + 0.016, zt2 + 0.01, -0.03, CR);
+        }
+      }
+      fr3(vi2, -0.832, 0.832, t0 - 4e-3, t1 + 6e-3, zt2 - 4e-3, [0.06, 0.062, 0.066], -1);
+      if (det) for (let i2 = 1; i2 < 8; i2++) {
+        const y2 = mez2(t0, t1, i2 / 8);
+        mol(-0.47, 0.47, y2 - 3e-3, y2 + 3e-3, zt2 - 4e-3, -6e-3, [0.13, 0.135, 0.14]);
+      }
+      for (const s2 of [-1, 1]) for (const k2 of [0.485, 0.66]) {
+        const a2 = s2 > 0 ? k2 : -k2 - 0.165;
+        fr3(vi2, a2, a2 + 0.165, t0 + 4e-3, t1 - 2e-3, zt2 - 0.012, RO2, -1);
+        if (!min) {
+          mol(a2 - 5e-3, a2 + 3e-3, t0, t1, zt2 - 3e-3, -0.014, CR);
+          mol(a2 + 0.162, a2 + 0.17, t0, t1, zt2 - 3e-3, -0.014, CR);
+        }
+      }
+      if (!min) {
+        parche(vi2, t2.zw[0] + R3 + 0.012, t2.zw[1] - R3 - 0.012, t2.yb + 6e-3, t2.yb + 0.052, CR, 8e-3, det ? 12 : 4);
+        if (det) parche(vi2, t2.zw[0] + R3 + 0.012, t2.zw[1] - R3 - 0.012, t2.yb + 0.026, t2.yb + 0.031, [0.12, 0.12, 0.125], 95e-4, 8);
+        for (const s2 of [-1, 1]) for (const w2 of t2.zw) {
+          const n2 = det ? 20 : 8, L3 = [[cu2, 0, 0.011, 0.07, 5e-4, PA], [vi2, -6e-3, 0.014, 0.01, 0.0135, CR]];
+          for (const [m2, ra2, oa2, rb, ob, c2] of L3) for (let i2 = 0; i2 < n2; i2++) {
+            const a2 = mez2(0.02, Math.PI - 0.02, i2 / n2), b2 = mez2(0.02, Math.PI - 0.02, (i2 + 1) / n2), P2 = (g2, d2, o2) => {
+              const y2 = t2.r + Math.sin(g2) * (RY + d2), q2 = w2 + Math.cos(g2) * (R3 + d2);
+              return m2.v(s2 * (lat(q2, Math.min(y2, cin(q2) - 0.03)) + o2), y2, q2, c2);
+            }, f2 = [P2(a2, ra2, oa2), P2(b2, ra2, oa2), P2(b2, rb, ob), P2(a2, rb, ob)];
+            s2 > 0 ? m2.cara(...f2.reverse()) : m2.cara(...f2);
+          }
+        }
+      }
+      if (det) {
+        const jun = (q2, ya2, yb) => {
+          for (let i2 = 0; i2 < 9; i2++) parche(vi2, q2 - 5e-3, q2 + 5e-3, mez2(ya2, yb, i2 / 9), mez2(ya2, yb, (i2 + 1) / 9), NE, 5e-3, 1);
+        }, yS = t2.yb + 0.055;
+        jun(0.94, yS, cin(0.94) - 4e-3);
+        jun(-0.09, yS, cin(-0.09) - 4e-3);
+        {
+          const q2 = -0.86;
+          jun(q2, base2(q2) + 0.06, cin(q2) - 4e-3);
+        }
+        cinta2(0.94, 0.956, 0.705, 0.965, 8e-3, NE, 4e-3);
+        cinta2(-0.09, 0.96, -0.09, 1.33, 7e-3, NE, 5e-3);
+        cinta2(-0.86, 0.96, -0.9, 0.975, 7e-3, NE, 4e-3);
+        for (const q2 of [0.05, -0.83]) for (const s2 of [-1, 1]) {
+          const x2 = lat(q2, 0.872);
+          vi2.caja(s2 > 0 ? x2 + 0.014 : -x2 - 0.03, 0.866, q2, 0.016, 0.016, 0.15, CR);
+          vi2.caja(s2 > 0 ? x2 - 2e-3 : -x2 - 0.022, 0.864, q2, 0.024, 0.022, 0.022, CR);
+          vi2.caja(s2 > 0 ? x2 - 2e-3 : -x2 - 0.022, 0.86, q2 + 0.125, 0.026, 0.028, 0.026, CR);
+        }
+        {
+          const q2 = -1.43, y2 = 0.81, x2 = lat(q2, y2) + 8e-3, n2 = 16;
+          for (const [ra2, rb, oa2, ob, c2] of [[0.056, 0.046, 0, 0.012, CR], [0.046, 0.02, 0.012, 0.01, CO2], [0.02, 0, 0.018, 0.02, CR]]) for (let i2 = 0; i2 < n2; i2++) {
+            const a2 = i2 / n2 * 6.2832, b2 = (i2 + 1) / n2 * 6.2832, P2 = (g2, r2, o2) => vi2.v(x2 + o2, y2 + Math.sin(g2) * r2, q2 + Math.cos(g2) * r2, c2);
+            vi2.cara(P2(b2, ra2, oa2), P2(a2, ra2, oa2), P2(a2, rb, ob), P2(b2, rb, ob));
+          }
+        }
+        const sup = (x2, q2) => {
+          const c2 = cin(q2), y1 = tec(q2), g2 = y1 - c2, wr2 = mez2(lat(q2, c2) * 0.955, t2.w * pun(q2) * 0.785, ss2(0.02, 0.52, g2)), f2 = 1 - Math.min(1, Math.abs(x2) / wr2), cr3 = 0.022 + 0.022 * ss2(0.2, 0.6, g2);
+          return y1 + cr3 * (1 - (1 - f2) * (1 - f2)) + 3e-3;
+        }, cin2 = (x0, q02, x1, q12, an2, c2, n2, al2 = 0) => {
+          const l2 = Math.hypot(x1 - x0, q12 - q02), ex = -(q12 - q02) / l2 * an2 / 2, ez = (x1 - x0) / l2 * an2 / 2;
+          for (let i2 = 0; i2 < n2; i2++) {
+            const P2 = (u2, k2) => {
+              const x2 = mez2(x0, x1, u2) + ex * k2, q2 = mez2(q02, q12, u2) + ez * k2;
+              return vi2.v(x2, sup(x2, q2) + al2, q2, c2);
+            }, f2 = [P2(i2 / n2, -1), P2((i2 + 1) / n2, -1), P2((i2 + 1) / n2, 1), P2(i2 / n2, 1)];
+            const X2 = (k2) => vi2.p[f2[k2] * 3], Q2 = (k2) => vi2.p[f2[k2] * 3 + 2];
+            (Q2(1) - Q2(0)) * (X2(2) - X2(0)) - (X2(1) - X2(0)) * (Q2(2) - Q2(0)) > 0 ? vi2.cara(...f2) : vi2.cara(f2[3], f2[2], f2[1], f2[0]);
+          }
+        };
+        for (const s2 of [-1, 1]) {
+          cin2(s2 * 0.66, 2.2, s2 * 0.75, 1, 7e-3, NE, 12);
+          cin2(s2 * 0.72, -2.24, s2 * 0.66, -1.36, 7e-3, NE, 8);
+          for (const [dz, an2, c2, al2] of [[0, 0.055, NE, 8e-3], [0.034, 0.014, CR, 0.014]]) cin2(s2 * 0.19, 1.33 + dz, s2 * 0.35, 1.33 + dz, an2, c2, 3, al2);
+        }
+        cin2(-0.75, 1, 0.75, 1, 7e-3, NE, 8);
+        cin2(-0.66, -1.36, 0.66, -1.36, 7e-3, NE, 6);
+        cin2(0, 1.86, 0, 2.2, 0.014, CR, 4, 9e-3);
+        for (const [a2, b2] of [[0.915, 0.505], [-1.268, -0.935]]) {
+          const W2 = (q2) => Math.min(0.8, inv(q2, tec(q2)) - 0.02);
+          for (const q2 of [a2, b2]) {
+            const w2 = W2(q2);
+            cin2(-w2, q2, w2, q2, 0.026, CR, 10, 0.012);
+          }
+          for (const s2 of [-1, 1]) cin2(s2 * W2(a2), a2, s2 * W2(b2), b2, 0.026, CR, 8, 0.012);
+        }
+        for (const s2 of [-1, 1]) cin2(s2 * 0.1 - 0.02, 0.9, s2 * 0.1 + 0.4 * (s2 > 0 ? 1 : 0.9), 0.84, 0.012, NE, 3, 0.012);
+        cin2(-0.55, 0.965, 0.55, 0.965, 0.03, [0.1, 0.1, 0.105], 6, 1e-3);
+        vi2.caja(0.8, 0.985, 0.6, 0.1, 0.012, 0.014, CR);
+        {
+          const x2 = 0.915, y2 = 1.045, n2 = 16;
+          disc(vi2, x2, y2, 0.585, 0.058, [0.5, 0.53, 0.56], n2, -1);
+          for (let i2 = 0; i2 < n2; i2++) {
+            const a2 = i2 / n2 * 6.2832, b2 = (i2 + 1) / n2 * 6.2832, P2 = (g2, r2, q2) => vi2.v(x2 + Math.cos(g2) * r2, y2 + Math.sin(g2) * r2, q2, CR);
+            vi2.cara(P2(a2, 0.058, 0.585), P2(b2, 0.058, 0.585), P2(b2, 0.05, 0.63), P2(a2, 0.05, 0.63));
+            vi2.cara(P2(a2, 0.05, 0.63), P2(b2, 0.05, 0.63), P2(b2, 1e-3, 0.648), P2(a2, 1e-3, 0.648));
+          }
+        }
+      }
+      const defo = (x2, y2, q2) => {
+        const a2 = ss2(z0 + 0.7, z0 + 0.02, q2), b2 = ss2(z1 - 0.45, z1 - 0.02, q2);
+        return q2 + a2 * (0.5 * (0.78 - y2) - 0.03 * (1 - Math.min(1, Math.abs(x2) / 0.86))) - b2 * (0.2 * (0.76 - y2) - 0.055 * (1 - Math.min(1, Math.abs(x2) / 0.86)));
+      };
+      for (const m2 of [cu2, vi2, fo2]) for (let i2 = 0; i2 < m2.p.length; i2 += 3) m2.p[i2 + 2] = defo(m2.p[i2], m2.p[i2 + 1], m2.p[i2 + 2]);
+      const para = (e2, y0, y1, zc2, la2) => {
+        const X2 = [], a_ = 0.93;
+        for (let i2 = -nB; i2 <= nB; i2++) {
+          const u2 = i2 / nB, a2 = Math.abs(u2);
+          X2.push([u2 * 0.9, zc2 + e2 * (0.055 * (1 - a2 * a2) - 0.075 * Math.pow(ss2(0.86, 1, a2), 2)), 1]);
+        }
+        const L3 = [[-a_, zc2 - e2 * la2, 0.72], [-a_ - 4e-3, zc2 - e2 * 0.17, 0.95], ...X2, [a_ + 4e-3, zc2 - e2 * 0.17, 0.95], [a_, zc2 - e2 * la2, 0.72]], H3 = y1 - y0, pr3 = [[0, 0.045], [0.1, 0.012], [0.42, 0], [0.5, 0.016], [0.62, 4e-3], [0.9, 0.01], [1, 0.04], [1, 0.12]];
+        for (let i2 = 0; i2 < L3.length - 1; i2++) {
+          const [a2, b2] = [L3[i2], L3[i2 + 1]], F3 = (p2, [h2, d2]) => {
+            const k2 = Math.abs(p2[0]) > 0.9;
+            return vi2.v(p2[0] - (k2 ? Math.sign(p2[0]) * d2 * 0.8 : 0), y0 + H3 * (h2 * p2[2] + (1 - p2[2]) * 0.5), p2[1] - e2 * (k2 ? 0 : d2), CR);
           };
-          for (let k2 = 0; k2 < n2; k2++) {
-            const f2 = [F2(k2, -1), F2(k2, 1), F2(k2 + 1, 1), F2(k2 + 1, -1)];
-            s2 > 0 ? vi2.cara(...f2.reverse()) : vi2.cara(...f2);
+          for (let j2 = 0; j2 < pr3.length - 1; j2++) {
+            const f2 = [F3(a2, pr3[j2]), F3(b2, pr3[j2]), F3(b2, pr3[j2 + 1]), F3(a2, pr3[j2 + 1])];
+            e2 > 0 ? vi2.cara(...f2) : vi2.cara(f2[3], f2[2], f2[1], f2[0]);
           }
         }
       };
-      for (const e2 of [-0.045, 0.045]) dv(t2.b + e2, 0.014, CR);
-      dv(0.56, 0.016, CR, 0.06);
-      dv(-0.79, 0.014, CR, -0.02);
-      if (det) {
-        const yS = t2.yb + 0.06;
-        jun(0.73, yS, cin(0.73) - 6e-3);
-        jun(t2.b, yS, cin(t2.b) - 6e-3);
-        {
-          const q2 = -0.8;
-          jun(q2, base2(q2) + 0.04, cin(q2) - 6e-3);
-        }
-        for (const q2 of [0.04, -0.72]) for (const s2 of [-1, 1]) vi2.caja(s2 > 0 ? lat(q2, 0.87) + 4e-3 : -lat(q2, 0.87) - 0.026, 0.862, q2 - 0, 0.022, 0.024, 0.15, CR);
-        parche(vi2, -2.1, 2.1, 0.772, 0.778, [0.03, 0.03, 0.032], 15e-4, 24);
-        const sup = (x2, q2) => {
-          const c2 = cin(q2), y1 = tec(q2), g2 = y1 - c2, wr2 = mez2(lat(q2, c2) * 0.955, t2.w * pun(q2) * 0.765, ss2(0.02, 0.52, g2)), f2 = 1 - Math.min(1, Math.abs(x2) / wr2), cr3 = 0.022 + 0.022 * ss2(0.2, 0.6, g2);
-          return y1 + cr3 * (1 - (1 - f2) * (1 - f2)) + 3e-3;
-        }, lz = (x0, x1, za2, zb, an2, n2) => {
-          for (const s2 of [-1, 1]) for (let i2 = 0; i2 < n2; i2++) {
-            const A2 = i2 / n2, B2 = (i2 + 1) / n2, p2 = (u2) => [mez2(x0, x1, u2) * s2, mez2(za2, zb, u2)], a2 = p2(A2), b2 = p2(B2), ho2 = Math.abs(x1 - x0) > Math.abs(zb - za2), f2 = [[a2[0] - (ho2 ? 0 : an2), a2[1] - (ho2 ? an2 : 0)], [b2[0] - (ho2 ? 0 : an2), b2[1] - (ho2 ? an2 : 0)], [b2[0] + (ho2 ? 0 : an2), b2[1] + (ho2 ? an2 : 0)], [a2[0] + (ho2 ? 0 : an2), a2[1] + (ho2 ? an2 : 0)]].map(([x2, q2]) => vi2.v(x2, sup(x2, q2), q2, NE));
-            vi2.cara(f2[0], f2[3], f2[2], f2[1]);
-            vi2.cara(f2[0], f2[1], f2[2], f2[3]);
-          }
-        };
-        lz(0.7, 0.74, 2.14, 1.06, 35e-4, 8);
-        lz(0, 0.74, 1.06, 1.06, 35e-4, 6);
-        lz(0.68, 0.7, -2.12, -1.34, 35e-4, 6);
-        lz(0, 0.7, -1.34, -1.34, 35e-4, 6);
-        for (const [a2, b2, u2] of [[t2.ws[0], t2.ws[1], 1], [t2.rw[1], t2.rw[0], -1]]) for (const q2 of [a2, b2]) for (let i2 = 0; i2 < 8; i2++) {
-          const wr2 = Math.min(0.74, inv(q2, tec(q2)) - 0.03), x0 = mez2(-wr2, wr2, i2 / 8), x1 = mez2(-wr2, wr2, (i2 + 1) / 8), d2 = 0.012, f2 = [[x0, q2 - d2], [x1, q2 - d2], [x1, q2 + d2], [x0, q2 + d2]].map(([x2, z_]) => vi2.v(x2, sup(x2, z_) + 4e-3, z_, CR));
-          vi2.cara(f2[0], f2[3], f2[2], f2[1]);
-        }
-        for (const x2 of [-0.34, 0.12]) vi2.caja(x2, tec(0.93) + 0.045, 0.915, 0.36, 0.01, 0.016, NE);
-        vi2.caja(-0.77, 0.98, 1.3, 7e-3, 0.72, 7e-3, CR);
-        vi2.caja(0.79, 1, 0.6, 0.1, 0.012, 0.012, CR);
-        for (const q2 of [0.585, 0.63]) disco2(vi2, 0.9, 1.04, q2, 0.056, CR, 14, q2 > 0.6 ? 1 : -1);
-        for (let i2 = 0; i2 < 14; i2++) {
-          const a2 = i2 / 14 * 6.2832, b2 = (i2 + 1) / 14 * 6.2832;
-          vi2.cara(vi2.v(0.9 + Math.cos(a2) * 0.056, 1.04 + Math.sin(a2) * 0.056, 0.63, CR), vi2.v(0.9 + Math.cos(a2) * 0.056, 1.04 + Math.sin(a2) * 0.056, 0.585, CR), vi2.v(0.9 + Math.cos(b2) * 0.056, 1.04 + Math.sin(b2) * 0.056, 0.585, CR), vi2.v(0.9 + Math.cos(b2) * 0.056, 1.04 + Math.sin(b2) * 0.056, 0.63, CR));
+      para(1, 0.34, 0.508, 2.305, 0.37);
+      para(-1, 0.395, 0.565, -2.285, 0.36);
+      if (!min) {
+        for (const s2 of [-1, 1]) {
+          vi2.caja(s2 * 0.5 - 0.085, 0.363, 2.3, 0.17, 0.042, 0.05, AM);
+          vi2.caja(s2 * 0.5 - 0.085, 0.415, -2.335, 0.17, 0.04, 0.05, AM);
         }
       }
+      for (const [e2, z3, y2] of [[1, 2.372, 0.36], [-1, -2.352, 0.405]]) {
+        fr3(vi2, -0.17, 0.17, y2, y2 + 0.125, z3, BL3, e2);
+        fr3(vi2, -0.163, 0.163, y2 + 7e-3, y2 + 0.118, z3 + e2 * 2e-3, NE, e2);
+      }
+      if (!min) vi2.caja(-0.6, 0.27, -2.3, 0.045, 0.045, 0.3, [0.08, 0.08, 0.08]);
     }
     frente2(vi2, -0.46, 0.46, cF - 0.2, cF - 0.07, z1 + 0.012, NE);
     frente2(vi2, -0.62, 0.62, yF + 0.03, yF + 0.15, z1 + 0.012, NE);
@@ -46600,6 +46689,7 @@ gl_FragColor=vec4(c,1.);
     return r2 < 0.36 ? "hatch" : r2 < 0.6 ? "sedan" : r2 < 0.75 ? "suv" : r2 < 0.92 ? "pick" : "furgon";
   };
   var LEJA = () => Math.max(110, CF.autos * 1.5);
+  var mC4 = new md({ vertexColors: true, roughness: 0.5, metalness: 0, clearcoat: 0.55, clearcoatRoughness: 0.12, envMapIntensity: 0.45, side: p });
   var Flota = class {
     constructor(L3, din) {
       this.L = L3;
@@ -46608,7 +46698,7 @@ gl_FragColor=vec4(c,1.);
         const N2 = L3.filter((a2) => a2.t == t2);
         if (!N2.length) continue;
         const mk = (d2, n2) => modeloAuto(t2, d2).map((q2, i2) => {
-          const im2 = new Jc(q2, [mAu, mVi, focosA][i2], n2);
+          const im2 = new Jc(q2, [t2 == "c400" ? mC4 : mAu, mVi, focosA][i2], n2);
           im2.count = 0;
           im2.frustumCulled = false;
           im2.castShadow = i2 < 2;
